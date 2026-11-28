@@ -1,63 +1,99 @@
 # Contributing
 
-This repository is the template itself:
-`copier.yml` asks the questions,
-everything under `template/` becomes the generated project,
-and `tasks/setup.sh` stands that project up once it is generated.
+This repository is the template itself.
 It has one branch, `main`, and no hooks or git-flow of its own;
 the projects it generates have both.
 
-## Check a Change
+| Path | Role |
+|---|---|
+| `copier.yml` | the questions and the task that runs `tasks/setup.sh` |
+| `template/` | everything that becomes the generated project |
+| `tasks/setup.sh` | sets the generated project up after `copier copy` |
+| `.github/` | CI and the release workflow |
+| `.mise/tasks/` | `check-workflow` and `release` |
 
-A change is checked by use, in a project generated from the working tree,
-where Copier takes uncommitted changes too:
+Set up the clone once:
 
 ```shell
 mise trust
 mise install
+```
+
+## Check a Change
+
+Generate a project from the working tree; Copier takes uncommitted changes too:
+
+```shell
 mise exec -- copier copy --trust . "$(mktemp -d)/sdd-check"
 ```
 
-Then exercise what the change touches:
-the hooks, git-flow and OpenSpec.
-A change to how a project updates is checked
-by `copier update` on a project generated before it.
+Then exercise what the change touches: the hooks, git-flow, OpenSpec.
+A change to how a project updates is checked with `copier update`
+on a project generated before the change.
 
-A tool's version in `template/mise.toml` changes together with `template/mise.lock`
-and `template/.mise/locks/`,
-written by `mise lock` in a generated project and carried back.
+## Bump a Tool
+
+A tool's version in `template/mise.toml` changes together with
+`template/mise.lock` and `template/.mise/locks/`.
+mise writes both; never edit them by hand:
+
+1. Change the version in `template/mise.toml`.
+2. Generate a project as in [Check a Change](#check-a-change).
+3. In the project, run `mise trust` and `mise lock`.
+4. Copy the project's `mise.lock` and `.mise/locks/` back into `template/`.
 
 ## CI
 
-`.github/workflows/ci.yml` runs on every push to `main` and on every pull request.
-Its one job, `hygiene`, runs in a project that `.github/actions/generate` generates from the commit under test:
-the generation fails if `tasks/setup.sh` skips the setup,
-and the job then runs `prek run --all-files` in the project.
-`mise run check-workflow`, run in this repository, puts the job through act locally;
-Copier takes uncommitted changes there too.
+`.github/workflows/ci.yml` runs on every push to `main`, on every pull request,
+and from `release.yml` on every release tag.
+Its one job, `hygiene`:
+
+1. generates a project from the commit under test with `.github/actions/generate`,
+   and fails if `tasks/setup.sh` skips the setup;
+2. runs `prek run --all-files` in the project.
+
+Run the same job locally through act, uncommitted changes included:
+
+```shell
+mise run check-workflow
+```
+
+It needs a Docker daemon: colima's socket by default, or whatever `DOCKER_HOST` points at.
 
 ## Release
 
 A release is a signed tag on `main`, named `vYYYY.M.MICRO`:
 the year, the month without a leading zero,
-and the count of releases cut earlier that month, from 0 —
-`v2026.11.0`.
+and the count of releases cut earlier that month, from 0, as in `v2026.11.0`.
 Copier reads the tag as the template's version,
 and `copier copy` and `copier update` take the highest one.
 
-`mise run release`, run on a clean `main` that matches `origin/main` after CI has passed on it,
-regenerates `CHANGELOG.md` with git-cliff,
-commits it as `chore: release YYYY.M.MICRO`, tags that commit with the next name
-and pushes the commit and the tag together.
+Cut one on a clean `main` that matches `origin/main`, once CI has passed on it:
+
+```shell
+mise run release
+```
+
+The task:
+
+1. regenerates `CHANGELOG.md` with git-cliff;
+2. commits it as `chore: release YYYY.M.MICRO`;
+3. tags that commit with the next name;
+4. pushes the commit and the tag together, or neither.
+
 The tag starts `.github/workflows/release.yml`:
 CI runs on the tag, and once it passes,
 the GitHub Release is published with the release's section of the changelog as its notes.
+Releases are immutable: once a Release is published, its tag cannot move,
+cannot be deleted while the Release exists, and its name can never be reused.
 
 ## Commits
 
 A commit message is a [Conventional Commit](https://www.conventionalcommits.org/), in English:
-the subject alone, in the imperative mood,
-lowercase after the prefix, without a closing period,
-72 characters at most.
-No line of it credits an AI agent or a model.
+
+- the subject alone, in the imperative mood;
+- lowercase after the prefix, without a closing period;
+- 72 characters at most;
+- no line crediting an AI agent or a model.
+
 Commits are signed, and the history of `main` stays linear.

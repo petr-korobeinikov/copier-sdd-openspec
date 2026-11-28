@@ -1,50 +1,81 @@
 # copier-sdd-openspec
 
-A [Copier](https://copier.readthedocs.io/) template
-that scaffolds a spec-driven-development project built on [OpenSpec](https://github.com/Fission-AI/OpenSpec),
-driven entirely through Claude Code
-(the `openspec` and `openspec-*` skills — no other AI-tool integration).
+[![ci](https://github.com/petr-korobeinikov/copier-sdd-openspec/actions/workflows/ci.yml/badge.svg)](https://github.com/petr-korobeinikov/copier-sdd-openspec/actions/workflows/ci.yml)
+[![release](https://img.shields.io/github/v/release/petr-korobeinikov/copier-sdd-openspec)](https://github.com/petr-korobeinikov/copier-sdd-openspec/releases/latest)
+[![license](https://img.shields.io/github/license/petr-korobeinikov/copier-sdd-openspec)](LICENSE)
 
-## Usage
+A [Copier](https://copier.readthedocs.io/) template for a spec-driven-development project
+on [OpenSpec](https://github.com/Fission-AI/OpenSpec), driven through Claude Code.
 
-From a clone of this repo, with `copier` installed as below:
+## What You Get
 
-```shell
-mise exec -- copier copy --trust gh:petr-korobeinikov/copier-sdd-openspec <path>
-```
+| Part | In the generated project |
+|---|---|
+| OpenSpec | the CLI and Claude Code's `openspec` and `openspec-*` skills; no other AI tool |
+| Rules | `CLAUDE.md` for sessions, planning, implementation and commits; `openspec/config.yaml` for the artifacts |
+| Toolchain | Node, the OpenSpec CLI, git-flow-next and prek, pinned by [mise](https://mise.jdx.dev) in `mise.toml` and `mise.lock` |
+| Branches | git-flow, classic model: `main` and `develop`; feature and bugfix branches squash onto `develop` |
+| Hooks | [prek](https://prek.j178.dev/): file hygiene, a commit subject of 72 characters at most, Conventional Commits, no line crediting an AI agent |
+| Agent skills | [petr-korobeinikov/skills](https://github.com/petr-korobeinikov/skills), installed into `.claude/skills/` and not committed |
 
-Copier asks for the project's title and description.
-A Copier task, `tasks/setup.sh`, then stands the project up automatically via [mise](https://mise.jdx.dev),
-and Copier runs a template's tasks only with `--trust`:
-it materializes the pinned toolchain
-(Node — LTS — for the OpenSpec CLI, the OpenSpec CLI itself, git-flow-next, and prek),
-runs `openspec init --tools claude --scope project`,
-initializes the classic Gitflow branch model
-(`main` + `develop`, feature and bugfix branches squashed onto `develop`),
-and installs the [prek](https://prek.j178.dev/) pre-commit and commit-msg hooks
-(prek's built-in file-hygiene checks,
-a 72-character limit on the commit subject,
-a Conventional Commits subject,
-and no line crediting an AI agent or a model).
+## Requirements
 
-Skills pinned in `skills-lock.json` aren't committed —
-Claude Code restores them from the lockfile on the first session
-(the `npx skills` workflow).
+[mise](https://mise.jdx.dev). It installs everything else, Copier included.
 
-## Install `copier`
+## Create a Project
 
-`copier` is pinned in `mise.toml` at the repo root,
-so [mise](https://mise.jdx.dev) provides it —
-no manual install needed.
-From a clone of this repo, run:
+Clone this repository, which pins Copier:
 
 ```shell
+git clone https://github.com/petr-korobeinikov/copier-sdd-openspec.git
+cd copier-sdd-openspec
 mise trust
 mise install
 ```
 
-That fetches the pinned `copier` (and the Python it runs on)
-into an isolated environment.
-With mise activated in your shell,
-`copier` is then on your `PATH`;
-otherwise prefix commands with `mise exec --`.
+Generate the project:
+
+```shell
+mise exec -- copier copy --trust gh:petr-korobeinikov/copier-sdd-openspec ../my-project
+```
+
+Copier asks for the project's title and description,
+then runs `tasks/setup.sh` in the new project.
+The script installs the toolchain, runs `openspec init`, sets up git-flow and installs the hooks.
+`--trust` is what lets Copier run it;
+[SECURITY.md](SECURITY.md#what-generating-runs) lists every command it runs.
+If a step fails, the script prints the commands that finish the setup by hand.
+
+Make the first commit:
+
+```shell
+cd ../my-project
+git add -A
+git commit -m "chore: generate from copier-sdd-openspec"
+```
+
+The commit lands on `develop`.
+
+## Update a Project
+
+Commit everything in the project first.
+Then, in the template's clone:
+
+```shell
+git pull
+mise install
+mise exec -- copier update --trust --skip-answered "$(cd ../my-project && pwd -P)"
+```
+
+Copier asks only new questions.
+It refuses an update without `--trust`, though `tasks/setup.sh` runs only on `copier copy`.
+The path is made absolute because Copier fails on a path with `..`.
+
+## Contributing and Security
+
+- [CONTRIBUTING.md](CONTRIBUTING.md): how to check a change, CI and releases.
+- [SECURITY.md](SECURITY.md): how to report a vulnerability and what generating runs.
+
+## License
+
+[MIT](LICENSE).
