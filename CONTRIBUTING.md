@@ -27,6 +27,15 @@ A tool's version in `template/mise.toml` changes together with `template/mise.lo
 and `template/.mise/locks/`,
 written by `mise lock` in a generated project and carried back.
 
+## CI
+
+`.github/workflows/ci.yml` runs on every push to `main` and on every pull request.
+Its one job, `hygiene`, runs in a project that `.github/actions/generate` generates from the commit under test:
+the generation fails if `tasks/setup.sh` skips the setup,
+and the job then runs `prek run --all-files` in the project.
+`mise run check-workflow`, run in this repository, puts the job through act locally;
+Copier takes uncommitted changes there too.
+
 ## Commits
 
 A commit message is a [Conventional Commit](https://www.conventionalcommits.org/), in English:

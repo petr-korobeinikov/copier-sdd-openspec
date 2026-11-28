@@ -1,0 +1,34 @@
+name: generate
+description: Generate a project from the checked-out template into ../project, as a git repository
+
+runs:
+  using: composite
+  steps:
+    - uses: jdx/mise-action@f5be966e4a917d54244728e6a5fdcd1d93a35e6c # v5.2.6
+      with:
+        version: 2026.11.2
+        cache: false
+        install_args: aqua:astral-sh/uv pypi:copier
+    # git flow init needs user.name and user.email in git's config; setup.sh exits 0 even when
+    # it skips the setup.
+    - shell: sh
+      env:
+        GIT_CONFIG_COUNT: "2"
+        GIT_CONFIG_KEY_0: user.name
+        GIT_CONFIG_VALUE_0: ci
+        GIT_CONFIG_KEY_1: user.email
+        GIT_CONFIG_VALUE_1: ci@example.invalid
+      run: |
+        mise exec -- copier copy --vcs-ref=HEAD --defaults --quiet --trust \
+            --data 'title=Template CI' \
+            --data 'description=Proves the copier-sdd-openspec template in CI' \
+            . ../project > ../copy.log 2>&1 || {
+            cat ../copy.log
+            exit 1
+        }
+        cat ../copy.log
+        if grep -F 'automatic setup skipped' ../copy.log > /dev/null; then
+            exit 1
+        fi
+        cd ../project
+        git add -A
