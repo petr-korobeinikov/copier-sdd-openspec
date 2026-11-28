@@ -36,6 +36,23 @@ and the job then runs `prek run --all-files` in the project.
 `mise run check-workflow`, run in this repository, puts the job through act locally;
 Copier takes uncommitted changes there too.
 
+## Release
+
+A release is a signed tag on `main`, named `vYYYY.M.MICRO`:
+the year, the month without a leading zero,
+and the count of releases cut earlier that month, from 0 —
+`v2026.11.0`.
+Copier reads the tag as the template's version,
+and `copier copy` and `copier update` take the highest one.
+
+`mise run release`, run on a clean `main` that matches `origin/main` after CI has passed on it,
+regenerates `CHANGELOG.md` with git-cliff,
+commits it as `chore: release YYYY.M.MICRO`, tags that commit with the next name
+and pushes the commit and the tag together.
+The tag starts `.github/workflows/release.yml`:
+CI runs on the tag, and once it passes,
+the GitHub Release is published with the release's section of the changelog as its notes.
+
 ## Commits
 
 A commit message is a [Conventional Commit](https://www.conventionalcommits.org/), in English:
