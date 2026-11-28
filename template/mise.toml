@@ -3,5 +3,10 @@ disable_backends = ["ubi", "asdf"]
 lockfile = true
 
 [tools]
+node = "26.13.1"
 "aqua:gittower/git-flow-next" = "2.1.0"
 "aqua:j178/prek" = "0.5.12"
+"npm:@fission-ai/openspec" = "2.2.0"
+
+[env]
+OPENSPEC_TELEMETRY = "0"
