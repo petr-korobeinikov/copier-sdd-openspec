@@ -1,4 +1,7 @@
 _subdirectory: template
+_tasks:
+    - command: [bash, "{{ _copier_conf.src_path }}/tasks/setup.sh"]
+      when: "{{ _copier_operation == 'copy' }}"
 
 title:
     type: str

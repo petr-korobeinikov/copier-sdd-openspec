@@ -3,8 +3,8 @@
 > {{ description }}
 
 Spec-driven development on [OpenSpec](https://github.com/Fission-AI/OpenSpec),
-driven from Claude Code via the `openspec-*` skills — no other AI-tool integration.
-`cookiecutter` wired up the toolchain ([mise](https://mise.jdx.dev)),
+driven from Claude Code via the `openspec` and `openspec-*` skills — no other AI-tool integration.
+`copier copy` wired up the toolchain ([mise](https://mise.jdx.dev)),
 OpenSpec, git-flow-next, and prek on generation.
 
 ## Workflow
@@ -35,7 +35,7 @@ git flow feature finish <id> --squash-message "<the subject its proposal names>"
 
 Browse specs and changes with `mise exec -- openspec view`.
 
-The post-gen hook installs the agent skills into `.claude/skills/`.
+`copier copy` installs the agent skills into `.claude/skills/`.
 Re-run to update them or install them in a fresh clone:
 
 ```shell
@@ -90,7 +90,7 @@ mise exec -- prek install           # wire both git hooks
 mise exec -- prek run --all-files   # every pre-commit hook over the whole tree
 ```
 
-The post-gen hook runs `prek install`.
+`copier copy` runs `prek install`.
 Re-run it in a fresh clone and after a prek upgrade:
 the generated `.git/hooks/pre-commit` and `.git/hooks/commit-msg`
 pin the path of the prek binary they were installed from,
