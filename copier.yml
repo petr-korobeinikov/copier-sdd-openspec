@@ -1,1 +1,9 @@
 _subdirectory: template
+
+title:
+    type: str
+    help: Title
+
+description:
+    type: str
+    help: Description
