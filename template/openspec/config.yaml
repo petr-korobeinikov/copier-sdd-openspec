@@ -224,6 +224,7 @@ rules:
     - "A screen is assembled from UI components that each do one thing and are named for it; a screen written as a single component keeps its seams inside it."
     - "State how each component is tested and name the seam that makes it possible; a design with no test seam is not done."
     - "Name each type's one job in a sentence with no \"and\"; needing one means the design holds two types."
+    - "Check each new type's name against the naming rules under Engineering before it enters the design - a role a pattern names keeps its word (`OrderRepository`, not `OrderStore`), a type doing a job takes its agent noun, an implementation puts what it rests on first; a name recorded among the operator's decisions is checked all the same."
     - "Record a decision only where there was a real alternative; a design with none says so in one line instead of filling its sections."
     - "A risk is one line: the risk, an arrow, the mitigation."
   tasks:
