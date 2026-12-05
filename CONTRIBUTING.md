@@ -21,15 +21,22 @@ mise install
 
 ## Check a Change
 
-Generate a project from the working tree; Copier takes uncommitted changes too:
+Generate a project from the working tree.
+Without `--vcs-ref=HEAD` Copier takes the latest tag instead;
+with it, uncommitted changes are included too:
 
 ```shell
-mise exec -- copier copy --trust . "$(mktemp -d)/sdd-check"
+mise exec -- copier copy --trust --vcs-ref=HEAD . "$(mktemp -d)/sdd-check"
 ```
 
 Then exercise what the change touches: the hooks, git-flow, OpenSpec.
-A change to how a project updates is checked with `copier update`
-on a project generated before the change.
+A change to how a project updates is checked
+on a project generated before the change and committed,
+from the template's clone:
+
+```shell
+mise exec -- copier update --trust --skip-answered --vcs-ref=HEAD /absolute/path/to/project
+```
 
 ## Bump a Tool
 
