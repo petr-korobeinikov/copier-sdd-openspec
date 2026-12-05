@@ -1,5 +1,21 @@
 # Changelog
 
+## 2026.12.0 — 2026-12-05
+
+### 🚀 Features
+
+- Let the word to finish stand for the review (`5bcb249`)
+- Settle questions by official sources (`7d6efa7`)
+- Bind every agent by the project's rules (`9c75916`)
+- Keep expected and actual apart in tests (`96d95f6`)
+- Work through the JetBrains IDE's MCP server (`b2e7e4e`)
+- Check new type names in the design (`4a42247`)
+
+### 📚 Documentation
+
+- Restructure the readme, contributing and security (`55dd364`)
+- Check a change against the working tree (`3490b69`)
+
 ## 2026.11.0 — 2026-11-28
 
 ### 🚀 Features
