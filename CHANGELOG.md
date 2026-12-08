@@ -1,5 +1,16 @@
 # Changelog
 
+## 2026.12.1 — 2026-12-08
+
+### 🚀 Features
+
+- Keep design values out of specs and assumptions out of tasks (`4133ec1`)
+- Read a type's role from the pattern's official guide (`04e258c`)
+
+### ⚙️ Miscellaneous Tasks
+
+- Drop the strike list (`2bd7fcd`)
+
 ## 2026.12.0 — 2026-12-05
 
 ### 🚀 Features
