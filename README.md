@@ -64,12 +64,18 @@ Then, in the template's clone:
 ```shell
 git pull
 mise install
-mise exec -- copier update --trust --skip-answered "$(cd ../my-project && pwd -P)"
+GIT_CONFIG_COUNT=1 \
+    GIT_CONFIG_KEY_0=status.showUntrackedFiles \
+    GIT_CONFIG_VALUE_0=normal \
+    mise exec -- copier update --trust --skip-answered "$(cd ../my-project && pwd -P)"
 ```
 
 Copier asks only new questions.
 It refuses an update without `--trust`, though `tasks/setup.sh` runs only on `copier copy`.
 The path is made absolute because Copier fails on a path with `..`.
+The `GIT_CONFIG_*` variables set git's `status.showUntrackedFiles` to `normal` for this run:
+with `all`, each ignored file of the project becomes an argument of Copier's call to git,
+and build output alone overflows the system's argument limit.
 
 ## Contributing and Security
 

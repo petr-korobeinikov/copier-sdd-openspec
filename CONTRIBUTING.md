@@ -35,7 +35,10 @@ on a project generated before the change and committed,
 from the template's clone:
 
 ```shell
-mise exec -- copier update --trust --skip-answered --vcs-ref=HEAD /absolute/path/to/project
+GIT_CONFIG_COUNT=1 \
+    GIT_CONFIG_KEY_0=status.showUntrackedFiles \
+    GIT_CONFIG_VALUE_0=normal \
+    mise exec -- copier update --trust --skip-answered --vcs-ref=HEAD /absolute/path/to/project
 ```
 
 ## Bump a Tool
