@@ -66,15 +66,12 @@ unless it leaves every spec true.
 
 - **A change is planned before its code is written,
   in the same session and on the branch its code will take:**
-  `develop` for a change its proposal calls simple,
+  `develop` for a simple change,
   `feature/<id>`, started with `git flow feature start <id>` before the proposal, for any other.
-  Planning starts with a clean tree,
-  and each artifact follows what `openspec instructions <artifact> --change <id>` returns.
-  A change with a problem but not yet a plan starts with `/opsx:explore`
-  ([Explore First](https://github.com/Fission-AI/OpenSpec/blob/v{{ openspec_version }}/docs/explore.md)):
-  it reads, compares and asks, writes no code, and needs no yes.
-  A fact the docs and the code cannot settle is probed before the plan is reviewed,
-  only with the operator's yes when the probe runs or writes anything;
+  Planning starts from a clean tree, and each artifact follows `openspec instructions <artifact> --change <id>`;
+  a problem with no plan yet starts with `/opsx:explore`.
+  A fact the docs and the code cannot settle is probed before the review,
+  with the operator's yes when the probe runs or writes anything;
   no task checks an assumption the plan rests on, and none ends in "else replan".
 - **Before writing, the session says how hard the change is, and why, in one line,
   and offers the model and effort for it:**
@@ -86,39 +83,23 @@ unless it leaves every spec true.
   | Needs very deep study and understanding | the newest Fable | `max` |
 
   The operator switches or not, and the session goes on with whatever is set.
-  The proposal records how hard the change is: that decides its branch, as above.
-- **The operator reviews the plan before any code is written** —
-  the first of the two reviews in [Reviewing a Change](https://github.com/Fission-AI/OpenSpec/blob/v{{ openspec_version }}/docs/reviewing-changes.md):
-  the proposal, then the delta specs, then the tasks.
-  On `develop` the plan waits uncommitted for that review;
-  on `feature/<id>`, once reviewed, it is the branch's first commit.
-  No plan lands on `develop` alone.
-- **The proposal names the change's rigor, lite or full,
-  as the `rules` in `openspec/config.yaml` define it**
-  after [Progressive Rigor](https://github.com/Fission-AI/OpenSpec/blob/v{{ openspec_version }}/docs/concepts.md#keep-it-lightweight-progressive-rigor):
-  ceremony matches the stakes.
-- **Before the review of a full change, two checks pass:**
-  `wc -w` keeps the artifacts within the budgets the `rules` in `openspec/config.yaml` give —
-  up to a tenth over passes, beyond that words are cut —
-  and `openspec validate <id> --strict` passes.
-  A full change that builds on other changes in flight — planned and not yet archived —
-  passes a third:
-  in a copy of the repository, never in the checkout,
-  `openspec archive -y` runs for each of them in order, this one last,
-  after which `openspec validate --specs --strict` flags no spec it did not flag before the archives.
-- **The plan is live, not a signed contract:**
-  an artifact the work shows wrong is edited in place, in the same session,
-  and the edit lands with the work that prompted it
-  ([Editing & Iterating](https://github.com/Fission-AI/OpenSpec/blob/v{{ openspec_version }}/docs/editing-changes.md)).
-  The same work refined stays the same change;
-  work whose intent has changed is a new change.
-- **A set of changes that depend on each other is better not planned ahead:**
+  The proposal records how hard the change is, and that picks its branch.
+- **The operator reviews the plan before any code is written**
+  ([Reviewing a Change](https://github.com/Fission-AI/OpenSpec/blob/v{{ openspec_version }}/docs/reviewing-changes.md)):
+  on `develop` it waits uncommitted, on `feature/<id>` it becomes the first commit.
+- **A change of full rigor, as `rules.proposal` defines it, passes two checks before that review:**
+  `wc -w` within the budgets the `rules` give, a tenth over at most,
+  and `openspec validate <id> --strict`.
+  One that builds on changes in flight also passes a trial in a copy of the repository:
+  `openspec archive -y` for each of them in order, this one last,
+  then `openspec validate --specs --strict` flags no spec it did not flag before.
+- **The plan is live** ([Editing & Iterating](https://github.com/Fission-AI/OpenSpec/blob/v{{ openspec_version }}/docs/editing-changes.md)):
+  an artifact the work shows wrong is edited in place and lands with that work;
+  a changed intent is a new change.
+- **Changes that depend on each other are better not planned ahead:**
   keep the direction in a roadmap or in memory,
-  and plan each change once the one it builds on has been archived.
-  A plan that does build on changes in flight accounts for them,
-  as the `rules` in `openspec/config.yaml` require.
-  Changes in flight land in an order that follows from what each builds on,
-  or that the operator sets.
+  and plan each once the one it builds on is archived.
+  Changes in flight land in the order they build on each other, or the operator's.
 - **Several plans at once take one agent per plan, run by one session:**
   - Before the launch, the operator confirms the number of agents,
     their model and effort by the table above, and the items.
@@ -144,45 +125,24 @@ unless it leaves every spec true.
 
 ## Implementation
 
-- **Implemented, a change reaches `develop` as one commit with all of it:**
-  code, tests, ticked tasks and, for a planned change, the specs it changes and its archived plan.
-  No fix-up, sync or archive commit follows it.
-  Its subject is the one the proposal names, reviewed with the plan,
-  and an edit to the proposal that changes what the change does rewrites it;
+- **A change reaches `develop` as one commit with all of it:**
+  code, tests, ticked tasks and, when planned, the specs it changes and its archived plan;
+  no fix-up, sync or archive commit follows it.
+  Its subject is the one the proposal names, rewritten with any edit that changes what the change does;
   a change with no plan gets its subject at the commit.
-- **Where it is made depends on the change:**
-  - a simple change that leaves every spec in `openspec/specs/` true needs no plan
-    and is made on `develop`;
-  - a planned change is implemented on the branch it was planned on.
-- **On `feature/<id>`, commits follow the work:**
-  the reviewed plan first, then each logical, self-contained and green commit,
-  in the order a reviewer reads them;
-  nothing is squashed while the work goes on.
-  `git flow feature finish <id> --squash-message "<the proposal's subject>"` lands the branch as its one commit:
+- **A simple change that leaves every spec true needs no plan and is made on `develop`;**
+  a planned change is implemented on the branch it was planned on.
+- **On `feature/<id>`, commits follow the work,**
+  each green and in the order a reviewer reads them, none squashed on the way.
+  `git flow feature finish <id> --squash-message "<the proposal's subject>"` lands the branch:
   `.gitflow` squashes features, and only the flag gives the subject.
-- **Once the last task is done, `/opsx:verify` checks the code against the plan** —
-  the second of the two reviews in [Reviewing a Change](https://github.com/Fission-AI/OpenSpec/blob/v{{ openspec_version }}/docs/reviewing-changes.md),
-  after the apply and before the archive.
-  What it reports is fixed in the code, or in the artifacts where the code is right.
-  It is one of OpenSpec's expanded workflows:
-  where `.claude/skills/` has no `openspec-verify-change`,
-  the session asks the operator to select it with `openspec config profile`
-  and to run `openspec update`.
-- **Then `/opsx:archive` archives the change**
-  ([Commands](https://github.com/Fission-AI/OpenSpec/blob/v{{ openspec_version }}/docs/commands.md#opsxarchive)):
-  it merges the change's delta specs into `openspec/specs/`,
-  holding the merged specs to `rules.specs`,
-  and moves the change into `openspec/changes/archive/`:
-  on `develop` within the change's one commit,
-  on a branch within its last commit before the finish.
-  Its offer to sync the specs is always taken.
-  `openspec archive <id> -y`, whose merge OpenSpec 2.3.0 put in maintenance mode,
-  serves only the trial archive in a copy of the repository.
-- **The finish shows no diff again:**
-  each commit on `feature/<id>` was reviewed as it was made,
-  so on the operator's word to finish the session archives the change,
-  commits it and runs the `git flow feature finish` above, its `--squash-message` included.
-  The apply skill's offer of a review before archiving is answered by `/opsx:verify`.
+- **After the last task comes `/opsx:verify`, then `/opsx:archive`**
+  ([Reviewing a Change](https://github.com/Fission-AI/OpenSpec/blob/v{{ openspec_version }}/docs/reviewing-changes.md), [Commands](https://github.com/Fission-AI/OpenSpec/blob/v{{ openspec_version }}/docs/commands.md)),
+  its offer to sync the specs taken,
+  inside the change's one commit, or its last commit before the finish.
+  Where `.claude/skills/` lacks `openspec-verify-change`,
+  the operator selects it with `openspec config profile` and runs `openspec update`.
+  `openspec archive -y` serves only the trial archive.
 - **A stop** — a decision the plan did not make, or a change wider than its specs —
   is raised with the operator, and the work waits for the answer.
   A decision goes into the artifact it belongs to, and the work goes on in the same session;
