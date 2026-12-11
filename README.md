@@ -4,8 +4,10 @@
 [![release](https://img.shields.io/github/v/release/petr-korobeinikov/copier-sdd-openspec)](https://github.com/petr-korobeinikov/copier-sdd-openspec/releases/latest)
 [![license](https://img.shields.io/github/license/petr-korobeinikov/copier-sdd-openspec)](LICENSE)
 
-A [Copier](https://copier.readthedocs.io/) template for a spec-driven-development project
-on [OpenSpec](https://github.com/Fission-AI/OpenSpec), driven through Claude Code.
+A [Copier](https://copier.readthedocs.io/) template
+for a spec-driven-development project
+on [OpenSpec](https://github.com/Fission-AI/OpenSpec),
+driven through Claude Code.
 
 ## What You Get
 
@@ -20,7 +22,8 @@ on [OpenSpec](https://github.com/Fission-AI/OpenSpec), driven through Claude Cod
 
 ## Requirements
 
-[mise](https://mise.jdx.dev). It installs everything else, Copier included.
+[mise](https://mise.jdx.dev).
+It installs everything else, Copier included.
 
 ## Create a Project
 
@@ -41,7 +44,8 @@ mise exec -- copier copy --trust gh:petr-korobeinikov/copier-sdd-openspec ../my-
 
 Copier asks for the project's title and description,
 then runs `tasks/setup.sh` in the new project.
-The script installs the toolchain, runs `openspec init`, sets up git-flow and installs the hooks.
+The script installs the toolchain, runs `openspec init`,
+sets up git-flow and installs the hooks.
 `--trust` is what lets Copier run it;
 [SECURITY.md](SECURITY.md#what-generating-runs) lists every command it runs.
 If a step fails, the script prints the commands that finish the setup by hand.
@@ -71,16 +75,20 @@ GIT_CONFIG_COUNT=1 \
 ```
 
 Copier asks only new questions.
-It refuses an update without `--trust`, though `tasks/setup.sh` runs only on `copier copy`.
+It refuses an update without `--trust`,
+though `tasks/setup.sh` runs only on `copier copy`.
 The path is made absolute because Copier fails on a path with `..`.
-The `GIT_CONFIG_*` variables set git's `status.showUntrackedFiles` to `normal` for this run:
-with `all`, each ignored file of the project becomes an argument of Copier's call to git,
+The `GIT_CONFIG_*` variables set git's `status.showUntrackedFiles` to `normal`
+for this run:
+with `all`, each ignored file of the project becomes an argument
+of Copier's call to git,
 and build output alone overflows the system's argument limit.
 
 ## Contributing and Security
 
 - [CONTRIBUTING.md](CONTRIBUTING.md): how to check a change, CI and releases.
-- [SECURITY.md](SECURITY.md): how to report a vulnerability and what generating runs.
+- [SECURITY.md](SECURITY.md):
+  how to report a vulnerability and what generating runs.
 
 ## License
 

@@ -3,12 +3,15 @@
 > {{ description }}
 
 Spec-driven development on [OpenSpec](https://github.com/Fission-AI/OpenSpec),
-driven from Claude Code via the `openspec` and `openspec-*` skills — no other AI-tool integration.
-The toolchain — OpenSpec, git-flow-next, prek — is pinned by [mise](https://mise.jdx.dev) in `mise.toml`.
+driven from Claude Code via the `openspec` and `openspec-*` skills —
+no other AI-tool integration.
+The toolchain — OpenSpec, git-flow-next, prek —
+is pinned by [mise](https://mise.jdx.dev) in `mise.toml`.
 
 ## Getting Started
 
-`copier copy` did this for the generated project; a fresh clone needs it once:
+`copier copy` did this for the generated project;
+a fresh clone needs it once:
 
 ```shell
 mise trust
@@ -18,20 +21,27 @@ mise exec -- prek install
 mise exec -- npx skills add petr-korobeinikov/skills --skill '*' --copy --agent claude-code -y
 ```
 
-`git flow config sync` copies the branch model from `.gitflow` into `.git/config`, which a clone does not carry.
-The last line installs the agent skills into `.claude/skills/`, which are not committed; re-run it to update them.
+`git flow config sync` copies the branch model
+from `.gitflow` into `.git/config`,
+which a clone does not carry.
+The last line installs the agent skills into `.claude/skills/`,
+which are not committed;
+re-run it to update them.
 
 ## Workflow
 
 The process is set in `CLAUDE.md`
-and runs on [OpenSpec {{ openspec_version }}](https://github.com/Fission-AI/OpenSpec/tree/v{{ openspec_version }}/docs):
+and runs on
+[OpenSpec {{ openspec_version }}](https://github.com/Fission-AI/OpenSpec/tree/v{{ openspec_version }}/docs):
 how a change is planned, where it is built and how it lands.
 
 Browse specs and changes with `mise exec -- openspec view`.
 
 ## Hooks
 
-The checks before a commit are set in `prek.toml` and run by [prek {{ prek_version }}](https://github.com/j178/prek/tree/v{{ prek_version }}/docs).
+The checks before a commit are set in `prek.toml`
+and run by
+[prek {{ prek_version }}](https://github.com/j178/prek/tree/v{{ prek_version }}/docs).
 
 ```shell
 mise exec -- prek install
@@ -39,4 +49,5 @@ mise exec -- prek run --all-files
 ```
 
 Re-run `prek install` after a prek upgrade:
-the git hooks pin the path of the prek binary they were installed from, and that path carries the version.
+the git hooks pin the path of the prek binary they were installed from,
+and that path carries the version.

@@ -8,14 +8,16 @@ as [Update a Project](README.md#update-a-project) shows.
 
 ## Reporting a Vulnerability
 
-Report a vulnerability privately through GitHub's [private vulnerability reporting][report];
+Report a vulnerability privately
+through GitHub's [private vulnerability reporting][report];
 do not open a public issue.
 
 This covers the template and what it puts into a generated project:
 the toolchain setup and the hooks.
 
 Expect a first response within a few days.
-This is a personal project, so fixes are best-effort.
+This is a personal project,
+so fixes are best-effort.
 
 [report]: https://github.com/petr-korobeinikov/copier-sdd-openspec/security/advisories/new
 
@@ -34,9 +36,11 @@ The script runs, in order:
 | `git init`, `git flow init`, `git flow config sync` | creates the repository, `main` and `develop`, and the branch model from `.gitflow` |
 | `prek install` | writes the `pre-commit` and `commit-msg` hooks |
 
-If a step fails, the script stops and prints the commands that finish the setup by hand;
+If a step fails,
+the script stops and prints the commands that finish the setup by hand;
 generation still succeeds.
-A failed skills install only warns, and the script goes on.
+A failed skills install only warns,
+and the script goes on.
 
 ## Dependency Security Posture
 

@@ -48,7 +48,8 @@ A tool's version lives in `versions.yml` alone:
 `template/mise.toml.jinja` renders it, and so do the links to its docs
 in `template/CLAUDE.md.jinja`.
 It changes together with `template/mise.lock` and `template/.mise/locks/`,
-which mise writes; never edit them by hand:
+which mise writes;
+never edit them by hand:
 
 1. Change the version in `versions.yml`.
 2. Generate a project as in [Check a Change](#check-a-change).
@@ -61,7 +62,8 @@ which mise writes; never edit them by hand:
 and from `release.yml` on every release tag.
 Its one job, `hygiene`:
 
-1. generates a project from the commit under test with `.github/actions/generate`,
+1. generates a project from the commit under test
+   with `.github/actions/generate`,
    and fails if `tasks/setup.sh` skips the setup;
 2. runs `prek run --all-files` in the project.
 
@@ -71,7 +73,8 @@ Run the same job locally through act, uncommitted changes included:
 mise run check-workflow
 ```
 
-It needs a Docker daemon: colima's socket by default, or whatever `DOCKER_HOST` points at.
+It needs a Docker daemon:
+colima's socket by default, or whatever `DOCKER_HOST` points at.
 
 ## Release
 
@@ -96,13 +99,18 @@ The task:
 
 The tag starts `.github/workflows/release.yml`:
 CI runs on the tag, and once it passes,
-the GitHub Release is published with the release's section of the changelog as its notes.
-Releases are immutable: once a Release is published, its tag cannot move,
-cannot be deleted while the Release exists, and its name can never be reused.
+the GitHub Release is published
+with the release's section of the changelog as its notes.
+Releases are immutable:
+once a Release is published, its tag cannot move,
+cannot be deleted while the Release exists,
+and its name can never be reused.
 
 ## Commits
 
-A commit message is a [Conventional Commit](https://www.conventionalcommits.org/), in English:
+A commit message is a
+[Conventional Commit](https://www.conventionalcommits.org/),
+in English:
 
 - the subject alone, in the imperative mood;
 - lowercase after the prefix, without a closing period;
