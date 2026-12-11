@@ -31,32 +31,10 @@ Browse specs and changes with `mise exec -- openspec view`.
 
 ## Hooks
 
-[prek](https://prek.j178.dev/), pinned in `mise.toml`, runs the hooks in `prek.toml`;
-the comments there explain each one.
-
-| Hook | Refuses | Stage |
-|---|---|---|
-| `mixed-line-ending` | mixed line endings, fixed to the dominant one | `pre-commit` |
-| `trailing-whitespace` | trailing whitespace, fixed; Markdown's line break kept | `pre-commit` |
-| `end-of-file-fixer` | a file not ending in one newline, fixed | `pre-commit` |
-| `check-merge-conflict` | conflict markers | `pre-commit` |
-| `check-added-large-files` | a large file added | `pre-commit` |
-| `check-case-conflict` | names that clash on a case-insensitive file system | `pre-commit` |
-| `detect-private-key` | a private key | `pre-commit` |
-| `check-symlinks` | a symlink to nothing | `pre-commit` |
-| `destroyed-symlinks` | a symlink replaced by a file | `pre-commit` |
-| `check-toml` | TOML that does not parse | `pre-commit` |
-| `check-yaml` | YAML that does not parse | `pre-commit` |
-| `check-json` | JSON that does not parse | `pre-commit` |
-| `check-xml` | XML that does not parse | `pre-commit` |
-| `openspec-specs` | a spec `openspec validate --specs --strict` rejects | `pre-commit` |
-| `openspec-archived` | an archived change with a task left unticked | `pre-commit` |
-| `deny-pattern`, specs | a number with a unit or a window size in a spec | `pre-commit` |
-| `deny-pattern`, subject | a subject over 72 characters | `commit-msg` |
-| `deny-pattern`, Conventional Commits | a subject that is not `type(scope): description` | `commit-msg` |
-| `deny-pattern`, trailers | a line crediting an AI agent or a model | `commit-msg` |
+The checks before a commit are set in `prek.toml` and run by [prek {{ prek_version }}](https://github.com/j178/prek/tree/v{{ prek_version }}/docs).
 
 ```shell
+mise exec -- prek install
 mise exec -- prek run --all-files
 ```
 
