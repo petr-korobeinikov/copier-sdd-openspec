@@ -2,6 +2,7 @@
 ---
 !include versions.yml
 ---
+_min_copier_version: "9.19.1"
 _subdirectory: template
 _tasks:
     - command: [bash, "{{ _copier_conf.src_path }}/tasks/setup.sh"]
