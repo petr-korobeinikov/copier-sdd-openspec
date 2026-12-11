@@ -15,5 +15,5 @@ prek_version:
 
 openspec_version:
     type: str
-    default: "2.2.0"
+    default: "2.3.0"
     when: false
