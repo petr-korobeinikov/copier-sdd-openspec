@@ -214,7 +214,7 @@ rules:
   proposal:
     - "Use a kebab-case change id that is also a valid git branch name; implemented on a branch, the change takes it as `feature/<id>`."
     - "Say in one line how hard the change is - relatively simple, complex, or needing very deep study - and why: a simple change is implemented on `develop`, any other on `feature/<id>`."
-    - "Name the queued plans the change builds on, in apply order, or say it builds on `develop` alone."
+    - "Name the changes in flight the change builds on, in the order they land, or say it builds on `develop` alone."
     - "Name the subject the change will land on `develop` with, in the Conventional Commits form `CLAUDE.md` gives - `feat(catalog): add a price filter`."
     - "Name every unmade decision the change rests on and propose it in Why; a proposal that quietly assumes one is not ready."
     - "If the Capabilities section cannot be delivered inside the spec budget, propose several changes instead of one and say in Why which one comes first."
@@ -226,7 +226,7 @@ rules:
     - "A requirement names the design's token, board or string key, never its value: sizes, colors, durations and texts live in the design system, the strings files and design.md, and a scenario checks against the board by name."
     - "A number enters a spec only where it is the behavior itself - a threshold, a limit, a count - and the plan cites the source that settles it."
     - "State the behavior, not the API that renders it: a requirement naming a UI framework type or a platform SDK belongs in design instead."
-    - "A requirement a queued plan also changes is MODIFIED from that plan's text, carried whole."
+    - "A requirement a change in flight also changes is MODIFIED from that change's text, carried whole."
     - "A spec that creates a capability opens with its `## Purpose`, 50 characters at least: the archive writes it into the new main spec, and `--strict` refuses the placeholder written otherwise."
   design:
     - "Say which layer the behavior lands in - the core, the UI above it, or platform-specific code."
@@ -239,12 +239,12 @@ rules:
     - "Record a decision only where there was a real alternative; a design with none says so in one line instead of filling its sections."
     - "A risk is one line: the risk, an arrow, the mitigation."
   tasks:
-    - "No task checks an assumption the plan rests on, and none ends in \"else replan\": what docs, sources or a probe can settle is settled before the plan lands."
+    - "No task checks an assumption the plan rests on, and none ends in \"else replan\": what docs, sources or a probe can settle is settled before the plan is reviewed."
     - "Order tasks test-first: a task that changes business logic opens with the failing test that pins it."
     - "Keep each task independently verifiable - it ends with a green suite, not with work left dangling for the next task."
     - "Name how each task is checked - the command to run or the observation that proves it done; a task with no check is not a task."
     - "A task is a step and its check in at most 60 words; its reason lives in the design, and the task points there."
-    - "A count the queued plans change, such as a test total, is the base plus their deltas, marked expected."
+    - "A count the changes in flight change, such as a test total, is the base plus their deltas, marked expected."
 
 # Per-operation advisory guidance. Only `apply` and `archive` are supported.
 operations:

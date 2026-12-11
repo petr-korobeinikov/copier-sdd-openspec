@@ -11,13 +11,13 @@ OpenSpec, git-flow-next, and prek on generation.
 
 `CLAUDE.md` holds the process; in short:
 
-A Claude Code session either plans or implements, never both,
+A Claude Code session carries one change from its plan to its commit,
 and commits everything it wrote before `/clear`.
 
 **Planning.**
-A plan is one OpenSpec change,
-committed on `develop` alone as `chore(openspec): plan <id>`,
-with no branch of its own.
+A plan is one OpenSpec change, written on the branch its code will take
+and reviewed before any code is written;
+the work edits it wherever it proves wrong.
 Several can be planned at once, one agent per plan;
 a set of changes that depend on each other is better not planned ahead.
 
