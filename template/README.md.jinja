@@ -6,6 +6,21 @@ Spec-driven development on [OpenSpec](https://github.com/Fission-AI/OpenSpec),
 driven from Claude Code via the `openspec` and `openspec-*` skills — no other AI-tool integration.
 The toolchain — OpenSpec, git-flow-next, prek — is pinned by [mise](https://mise.jdx.dev) in `mise.toml`.
 
+## Getting Started
+
+`copier copy` did this for the generated project; a fresh clone needs it once:
+
+```shell
+mise trust
+mise install
+mise exec -- git flow config sync
+mise exec -- prek install
+mise exec -- npx skills add petr-korobeinikov/skills --skill '*' --copy --agent claude-code -y
+```
+
+`git flow config sync` copies the branch model from `.gitflow` into `.git/config`, which a clone does not carry.
+The last line installs the agent skills into `.claude/skills/`, which are not committed; re-run it to update them.
+
 ## Workflow
 
 The process is set in `CLAUDE.md`
@@ -13,13 +28,6 @@ and runs on [OpenSpec {{ openspec_version }}](https://github.com/Fission-AI/Open
 how a change is planned, where it is built and how it lands.
 
 Browse specs and changes with `mise exec -- openspec view`.
-
-`copier copy` installs the agent skills into `.claude/skills/`.
-Re-run to update them or install them in a fresh clone:
-
-```shell
-mise exec -- npx skills add petr-korobeinikov/skills --skill '*' --copy --agent claude-code -y
-```
 
 ## Hooks
 
@@ -49,9 +57,8 @@ the comments there explain each one.
 | `deny-pattern`, trailers | a line crediting an AI agent or a model | `commit-msg` |
 
 ```shell
-mise exec -- prek install           # wire both git hooks
-mise exec -- prek run --all-files   # every pre-commit hook over the whole tree
+mise exec -- prek run --all-files
 ```
 
-`copier copy` ran `prek install`; re-run it in a fresh clone and after a prek upgrade:
+Re-run `prek install` after a prek upgrade:
 the git hooks pin the path of the prek binary they were installed from, and that path carries the version.
