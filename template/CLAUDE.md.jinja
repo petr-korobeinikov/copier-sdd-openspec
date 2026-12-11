@@ -157,16 +157,21 @@ unless it leaves every spec true.
   nothing is squashed while the work goes on.
   `git flow feature finish <id> --squash-message "<the proposal's subject>"` lands the branch as its one commit:
   `.gitflow` squashes features, and only the flag gives the subject.
-- **Once the last task is done, `openspec archive <id> -y`**
-  applies the change's deltas to `openspec/specs/` and moves the change into `openspec/changes/archive/`:
+- **Once the last task is done, `/opsx:archive` archives the change**
+  ([Commands](https://github.com/Fission-AI/OpenSpec/blob/v{{ openspec_version }}/docs/commands.md#opsxarchive)):
+  it merges the change's delta specs into `openspec/specs/`,
+  holding the merged specs to `rules.specs`,
+  and moves the change into `openspec/changes/archive/`:
   on `develop` within the change's one commit,
   on a branch within its last commit before the finish.
+  Its offer to sync the specs is always taken.
+  `openspec archive <id> -y`, whose merge OpenSpec 2.3.0 put in maintenance mode,
+  serves only the trial archive in a copy of the repository.
 - **The finish shows no diff again:**
   each commit on `feature/<id>` was reviewed as it was made,
   so on the operator's word to finish the session archives the change,
   commits it and runs the `git flow feature finish` above, its `--squash-message` included.
-  The apply skill's offer of a review before archiving is skipped,
-  and the archive skill is not used: `openspec archive <id> -y` syncs the specs without its prompts.
+  The apply skill's offer of a review before archiving is skipped.
 - **A stop** — a decision the plan did not make, or a change wider than its specs —
   is raised with the operator, and the work waits for the answer.
   A decision goes into the artifact it belongs to, and the work goes on in the same session;
