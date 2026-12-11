@@ -1,10 +1,13 @@
 # Docs
 
 `docs/` keeps what outlives one change:
-the terms, actors and rules of the business, in `docs/domain.md`,
+the terms and actors of the business, in `docs/domain.md`,
 the conventions,
 and the decisions that cut across changes, each with its reason.
-A spec holds behavior, and a page links to it rather than retelling it;
+A spec holds behavior, and nothing else does:
+a page links to it rather than retelling it,
+and a page that says what the system must, never or at most does is wrong;
+a sentence whose change would change a scenario's verdict belongs in a spec.
 `design.md` holds how one change is made and goes to the archive with it;
 `docs/` holds what stays true across many changes.
 
@@ -17,3 +20,5 @@ A sentence stays only if a refactoring that keeps the behavior leaves it true;
 any other is rewritten or deleted.
 A term is defined once, in `docs/domain.md`,
 and every other page links to it.
+A definition says what a thing is, never what the system does with it,
+and stays true whatever requirement changes.

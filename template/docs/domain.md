@@ -1,3 +1,3 @@
 # Domain
 
-Terms, actors and rules of the business; none settled yet.
+Terms and actors of the business; none settled yet.

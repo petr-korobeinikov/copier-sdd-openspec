@@ -45,12 +45,13 @@ rules:
     - "Name the changes in flight the change builds on, in the order they land, or say it builds on `develop` alone."
     - "Name the subject the change will land on `develop` with, in the Conventional Commits form `.claude/rules/commits.md` gives - `feat(catalog): add a price filter`."
     - "Name every unmade decision the change rests on and propose it in Why; a proposal that quietly assumes one is not ready."
-    - "Name the terms, actors and rules of the domain the change adds, changes or removes, and the decisions that will outlive it - or say it touches none: each of them lands in `docs/`."
+    - "Name the terms and actors the change adds, changes or removes, and the decisions that will outlive it - or say it touches none: each of them lands in `docs/`. A rule whose reason lies outside the product - a store, a law, a contract, a company policy - names that source."
     - "If the Capabilities section cannot be delivered inside the spec budget, propose several changes instead of one and say in Why which one comes first."
     - "Why opens with one paragraph: the problem, its evidence in numbers or names, and why now. Decisions follow as bullets."
     - "A dependency's audit is a table - version, license, source, known vulnerabilities, transitive artifacts - with prose only for a finding."
     - "A full change's proposal runs to 600 words at most."
   specs:
+    - "A spec uses the terms of `docs/domain.md` word for word, never a synonym."
     - "A capability lives under its domain, a feature area or bounded context of the product: `openspec/specs/<domain>/<capability>/spec.md`, as in `identity/user-auth`. A new domain is a decision the operator approves explicitly, proposed in Why like any other."
 {%- if ui %}
     - "A capability id never ends in `-layout`, `-look`, `-narrow-layout` or `-upright-layout` and never names a UI component (`main-button`, `titled-card`); test data and process rules get no spec at all."
@@ -64,7 +65,7 @@ rules:
     - "A number enters a spec only where it is the behavior itself - a threshold, a limit, a count - and the plan cites the source that settles it.{% if ui %} A scenario's THEN states what is observed as an invariant or a relation - inside the safe area, overlapping nothing, a touch target no smaller than its minimum-size token, an order, a count, a state - never a coordinate, a window size in dp or a drawing path.{% endif %}"
     - "State the behavior, not the framework that implements it: a requirement naming a framework type or a platform SDK belongs in design instead."
     - "A requirement a change in flight also changes is MODIFIED from that change's text, carried whole."
-    - "A spec that creates a capability opens with its `## Purpose`, 50 characters at least: the archive writes it into the new main spec, and `--strict` refuses the placeholder written otherwise."
+    - "A spec that creates a capability opens with its `## Purpose`, 50 characters at least: the archive writes it into the new main spec, and `--strict` refuses the placeholder written otherwise. It gives the reason and source of a rule from outside the product, which a change to an existing capability gives in its proposal."
     - "A change that removes a capability's last requirement retires the capability: its `.openspec.yaml` declares `retire_capabilities: true` beside `schema:`, the main spec holds nothing outside its title, `## Purpose` and its requirement blocks, and the proposal names the retirement - without the flag the archive aborts."
     - "In a full change, each spec document runs to 500 words at most."
   design:
@@ -88,7 +89,7 @@ rules:
     - "Name how each task is checked - the command to run or the observation that proves it done; a task with no check is not a task."
     - "A task is a step and its check in at most 60 words; its reason lives in the design, and the task points there."
     - "A count the changes in flight change, such as a test total, is the base plus their deltas, marked expected."
-    - "A change whose proposal names a term, an actor, a rule or a lasting decision, or whose design marks one, has a task bringing `docs/` in line, checked by `mise run docs:build` and a read of each page: everything named is defined in the domain's words, with no place in the code."
+    - "A change whose proposal names a term, an actor or a lasting decision, or whose design marks one, has a task bringing `docs/` in line, checked by `mise run docs:build` and a read of each page: everything named is defined in the domain's words, with no place in the code."
     - "A full change's tasks run to 600 words as planned, and the notes under a finished task to three lines."
 
 operations:
