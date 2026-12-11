@@ -32,6 +32,12 @@ context: |
   not fit the budgets in the rules below means the change is split along
   capability boundaries; a scenario is never dropped to fit.
 
+  A capability is a behavior: its id names a subject of the domain or an
+  action of the user (`tale-reading`, `subscription-access`), never a UI
+  element, a window size or a look. How the product looks lives in the
+  design system - its tokens, grid and boards; test data lives in fixtures,
+  and process rules in `CLAUDE.md`. None of them is a capability.
+
   ## Writing
 
   Words cost the reader's time: cut words, never content.
@@ -70,9 +76,10 @@ rules:
     - "A full change's proposal runs to 600 words at most."
   specs:
     - "A capability lives under its domain, a feature area or bounded context of the product: `openspec/specs/<domain>/<capability>/spec.md`, as in `identity/user-auth`. A new domain is a decision the operator approves explicitly, proposed in Why like any other."
+    - "A capability id never ends in `-layout`, `-look`, `-narrow-layout` or `-upright-layout` and never names a UI component (`main-button`, `titled-card`); test data and process rules get no spec at all."
     - "A spec whose requirements will not fit the budget is split along capability boundaries - the overflow becomes its own spec, or its own change when it carries tasks of its own."
     - "Every requirement must be verifiable as written; if the check cannot be named, the requirement is not specific enough yet."
-    - "A requirement names the design's token, board or string key, never its value: sizes, colors, durations and texts live in the design system, the strings files and design.md, and a scenario checks against the board by name."
+    - "A requirement names the design's token, board or string key, never its value: sizes, colors, durations and texts live in the design system, the strings files and design.md, and a scenario checks against the board by name. A scenario names its test data by what it is - a name too long for one line, a level of four cells - never by its values, which live in the fixtures."
     - "A number enters a spec only where it is the behavior itself - a threshold, a limit, a count - and the plan cites the source that settles it."
     - "State the behavior, not the API that renders it: a requirement naming a UI framework type or a platform SDK belongs in design instead."
     - "A requirement a change in flight also changes is MODIFIED from that change's text, carried whole."
