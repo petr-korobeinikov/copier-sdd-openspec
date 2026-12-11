@@ -5,9 +5,17 @@ lockfile = true
 
 [tools]
 node = "{{ node_version }}"
+"aqua:astral-sh/uv" = "{{ uv_version }}"
 "aqua:gittower/git-flow-next" = "{{ git_flow_next_version }}"
 "aqua:j178/prek" = "{{ prek_version }}"
 "npm:@fission-ai/openspec" = "{{ openspec_version }}"
+"pypi:zensical" = { version = "{{ zensical_version }}", python = "{{ zensical_python_version }}" }
 
 [env]
 OPENSPEC_TELEMETRY = "0"
+PYTHONPATH = false               # would shadow a tool's own packages
+PYTHONHOME = false               # would redirect or break the interpreter
+PIP_REQUIRE_VIRTUALENV = "true"  # pip refuses to install outside a venv
+UV_PYTHON_DOWNLOADS = "never"    # uv cannot fetch a CPython of its own
+# Bytecode goes to the git-ignored .cache/, not to a __pycache__ beside each source.
+PYTHONPYCACHEPREFIX = "{{ '{{' }}config_root{{ '}}' }}/.cache/pycache"

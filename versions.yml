@@ -17,3 +17,18 @@ openspec_version:
     type: str
     default: "2.3.0"
     when: false
+
+uv_version:
+    type: str
+    default: "0.13.10"
+    when: false
+
+zensical_version:
+    type: str
+    default: "0.1.6"
+    when: false
+
+zensical_python_version:
+    type: str
+    default: "3.15.2"
+    when: false
