@@ -48,10 +48,10 @@ context: |
   - A table replaces paragraphs whenever the items share fields.
   - No throat-clearing ("worth noting", "importantly", "in order to"), and no
     narration of what was done - the diff shows that.
-  - Budgets, in words, for a change's artifacts: proposal 600, design 800,
-    each spec document 500, tasks 600 as planned, and three lines of notes
-    under each task once it is done. `wc -w` checks them before the plan is
-    committed; up to a tenth over passes, beyond that words are cut.
+  - Budgets, in words, for a full change's artifacts: proposal 600, design
+    800, each spec document 500, tasks 600 as planned, and three lines of
+    notes under each task once it is done. `wc -w` checks them before the
+    plan is reviewed; up to a tenth over passes, beyond that words are cut.
 
   ## Platform
 
@@ -214,6 +214,8 @@ rules:
   proposal:
     - "Use a kebab-case change id that is also a valid git branch name; implemented on a branch, the change takes it as `feature/<id>`."
     - "Say in one line how hard the change is - relatively simple, complex, or needing very deep study - and why: a simple change is implemented on `develop`, any other on `feature/<id>`."
+    - "Next to it, name the change's rigor, lite or full, after OpenSpec's progressive rigor: full for a change to an API or a contract, a migration, security or privacy, or work across teams or repositories; lite for any other. A lite change is a proposal, its delta specs and its tasks, with a design only where there was a real alternative; a full one writes every artifact and is held to the budgets."
+    - "A change that leaves every behavior as it is - a refactor, tooling, docs - declares `skip_specs: true` in its `.openspec.yaml` and writes no delta spec."
     - "Name the changes in flight the change builds on, in the order they land, or say it builds on `develop` alone."
     - "Name the subject the change will land on `develop` with, in the Conventional Commits form `CLAUDE.md` gives - `feat(catalog): add a price filter`."
     - "Name every unmade decision the change rests on and propose it in Why; a proposal that quietly assumes one is not ready."

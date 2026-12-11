@@ -77,10 +77,14 @@ unless it leaves every spec true.
   On `develop` the plan waits uncommitted for that review;
   on `feature/<id>`, once reviewed, it is the branch's first commit.
   No plan lands on `develop` alone.
-- **Before the review, two checks pass:**
+- **The proposal names the change's rigor, lite or full,
+  as the `rules` in `openspec/config.yaml` define it**
+  after [Progressive Rigor](https://github.com/Fission-AI/OpenSpec/blob/v{{ openspec_version }}/docs/concepts.md#keep-it-lightweight-progressive-rigor):
+  ceremony matches the stakes.
+- **Before the review of a full change, two checks pass:**
   `wc -w` keeps the artifacts within the budgets in `openspec/config.yaml`,
   and `openspec validate <id> --strict` passes.
-  A change that builds on other changes in flight — planned and not yet archived —
+  A full change that builds on other changes in flight — planned and not yet archived —
   passes a third:
   in a copy of the repository, never in the checkout,
   `openspec archive -y` runs for each of them in order, this one last,
