@@ -37,9 +37,7 @@ code to a second file. Identifiers are spelled in full - types, properties,
 parameters, locals and JSON keys alike. A short form survives only where it
 is the domain's own name (`id`, `url`), and a name is never shortened to
 fit a line. A place counted from zero, as a list counts, is a `position`;
-one counted from one, as the reader counts, is a `number`. Every import
-names what it brings in: no wildcard, not even where an IDE's defaults or a
-generator write one, so the reader sees where each name comes from.
+one counted from one, as the reader counts, is a `number`.
 
 A type is named for its subject, then its role. A role a pattern or a
 framework names keeps that word - `Repository`, `UseCase`, `Controller` -
@@ -72,13 +70,9 @@ stays only where English has no singular (`news`). A text the reader sees
 in several places, alike in every language, is one resource key, named for
 what it says rather than where it shows.
 
-A lambda names its parameter, a one-liner too - `{ name -> name.trim() }`,
-never Kotlin's implicit `it` or Swift's `$0`; a function reference needs
-none (`::parse`). A constructor of the project's own type takes every
-argument by name (`Invoice(number = 7, total = sum)`); a call into a
-library names an argument whose meaning the call does not show, such as a
-literal (`take(n = 8)`, `joinToString(separator = "\n")`), and leaves a
-self-evident argument positional (`listOf(first, second)`).
+A call into a library names an argument whose meaning the call does not
+show, such as a literal (`take(n = 8)`, `joinToString(separator = "\n")`),
+and leaves a self-evident argument positional (`listOf(first, second)`).
 
 The design follows SOLID, and two of its letters do the daily work. A type
 does one job, as above. A dependency points at an abstraction rather than at
@@ -89,16 +83,19 @@ for a second interface. A repository is the exception: each kind of data
 has one, and every consumer of that data takes it whole.
 
 Code is read one screen at a time. A function that does not fit on one, or a
-type that needs more than two, has a seam waiting to be found. In numbers:
-a function runs to at most 40 lines and a type to 120; a file or a type
-holds at most 8 functions; a function takes at most 4 parameters, a
-constructor 5; blocks nest at most 3 deep; cognitive complexity stays
-within 10 and cyclomatic within 8.
+type that needs more than two, has a seam waiting to be found.
 
-Every rule in this file a linter of the stack can check - these limits,
-wildcard imports, a lambda's implicit parameter, a constructor called
-without names - is switched on in that linter's configuration when the
-stack is chosen; what no linter checks is on the author.
+When the stack is chosen, its linter's configuration switches these on,
+and the author answers for whatever the linter cannot count:
+
+- a function runs to at most 40 lines, a type to 120;
+- a file or a type holds at most 8 functions;
+- a function takes at most 4 parameters, a constructor 5;
+- blocks nest at most 3 deep;
+- cognitive complexity stays within 10, cyclomatic within 8;
+- no wildcard import;
+- a lambda names its parameter, never Kotlin's `it` or Swift's `$0`;
+- a constructor of the project's own type takes every argument by name.
 
 A comment is written only where it is needed, and it says what the code
 cannot: why it is written this way - the constraint it obeys, the trap it
