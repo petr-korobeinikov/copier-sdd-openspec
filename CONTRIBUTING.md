@@ -58,6 +58,8 @@ never edit them by hand:
 3. In the project, run `mise trust` and `mise lock`.
 4. Copy the project's `mise.lock` and `.mise/locks/` back into `template/`.
 
+Zensical's Python, `zensical_python_version`, is bumped by the same steps.
+
 ## CI
 
 `.github/workflows/ci.yml` runs on every push to `main`, on every pull request,

@@ -46,5 +46,6 @@ and the script goes on.
 
 - Every tool is pinned in `mise.toml` and `mise.lock`.
 - Copier installs from the dependency graph committed in `.mise/locks/`,
-  every package pinned by its hash, into a venv of its own on a private Python.
+  every package pinned by its hash, into a venv of its own on a private Python;
+  so does Zensical in a generated project.
 - A bump is audited and lands as a change of its own.
