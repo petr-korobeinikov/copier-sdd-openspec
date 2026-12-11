@@ -7,6 +7,7 @@
     "deny": [
       "Edit(/CLAUDE.md)",
       "Edit(/.claude/rules/commits.md)",
+      "Edit(/.claude/rules/docs.md)",
       "Edit(/.claude/rules/engineering.md)",
       "Edit(/.claude/rules/generated-files.md)",
       "Edit(/.claude/rules/housekeeping.md)",
