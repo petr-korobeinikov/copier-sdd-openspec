@@ -14,7 +14,7 @@ driven through Claude Code.
 | Part | In the generated project |
 |---|---|
 | OpenSpec | the CLI and Claude Code's `openspec` and `openspec-*` skills; no other AI tool |
-| Rules | `CLAUDE.md` for sessions, planning, implementation and commits; `openspec/config.yaml` for the artifacts |
+| Rules | `.claude/rules/` for sessions, planning, implementation and commits; `openspec/config.yaml` for the artifacts; `docs/domain.md` for the domain; `CLAUDE.md` imports the last two |
 | Toolchain | Node, the OpenSpec CLI, git-flow-next and prek, pinned by [mise](https://mise.jdx.dev) in `mise.toml` and `mise.lock` |
 | Branches | git-flow, classic model: `main` and `develop`; feature and bugfix branches squash onto `develop` |
 | Hooks | [prek](https://prek.j178.dev/): file hygiene, OpenSpec validation, a commit subject of 72 characters at most, Conventional Commits, a message of the subject alone |
@@ -84,6 +84,11 @@ for this run:
 with `all`, each ignored file of the project becomes an argument
 of Copier's call to git,
 and build output alone overflows the system's argument limit.
+
+The template owns `CLAUDE.md`, its rules in `.claude/rules/` and `openspec/config.yaml`:
+an update rewrites them, so a project keeps its own rules in `.claude/rules/project-*.md`.
+A project that edited `CLAUDE.md` before the rules moved out of it
+gets one conflict there and moves its lines to such a file.
 
 A project generated without a user interface gets one
 by adding `--data ui=true` to the command.

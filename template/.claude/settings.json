@@ -5,6 +5,15 @@
   },
   "permissions": {
     "deny": [
+      "Edit(/CLAUDE.md)",
+      "Edit(/.claude/rules/commits.md)",
+      "Edit(/.claude/rules/engineering.md)",
+      "Edit(/.claude/rules/generated-files.md)",
+      "Edit(/.claude/rules/housekeeping.md)",
+      "Edit(/.claude/rules/implementation.md)",
+      "Edit(/.claude/rules/planning.md)",
+      "Edit(/.claude/rules/sessions.md)",
+      "Edit(/.claude/rules/tools.md)",
       "Edit(/.agents/skills/openspec/**)",
       "Edit(/.agents/skills/openspec-*/**)",
       "Edit(/.agents/skills/.openspec-target)",

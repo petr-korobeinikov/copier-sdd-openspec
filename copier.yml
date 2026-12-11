@@ -4,6 +4,8 @@
 ---
 _min_copier_version: "9.19.1"
 _subdirectory: template
+_skip_if_exists:
+    - docs/domain.md
 _tasks:
     - command: [bash, "{{ _copier_conf.src_path }}/tasks/setup.sh"]
       when: "{{ _copier_operation == 'copy' }}"

@@ -15,12 +15,12 @@ context: |
   it as a decision and ask, or say plainly that the change cannot be
   specified until that decision is made.
 
-  Memory is not a source. How a tool behaves is settled as `CLAUDE.md`
-  requires under Tools. How a library or a platform behaves is settled by its
-  official documentation, cited by link. A question of pattern or practice is
-  settled by a practice an authority confirms - the vendor's guide, the
-  maintainers, an expert recognized in the field - cited by link; anyone
-  else's opinion is not evidence. A neighbor project's code is not an
+  Memory is not a source. How a tool behaves is settled as
+  `.claude/rules/tools.md` requires. How a library or a platform behaves is
+  settled by its official documentation, cited by link. A question of pattern
+  or practice is settled by a practice an authority confirms - the vendor's
+  guide, the maintainers, an expert recognized in the field - cited by link;
+  anyone else's opinion is not evidence. A neighbor project's code is not an
   authority either: its choice is checked against the same sources before it
   is reused. Where none of them settles the question, say so and ask.
 
@@ -34,8 +34,8 @@ context: |
   action of the user (`catalog-browsing`, `subscription-access`){% if ui %},
   never a UI element, a window size or a look. How the product looks lives
   in the design system - its tokens, grid and boards{% endif %}. Test data
-  lives in fixtures, and process rules in `CLAUDE.md`. None of them is a
-  capability.
+  lives in fixtures, and process rules in `.claude/rules/`. None of them is
+  a capability.
 
   ## Writing
 
@@ -56,8 +56,7 @@ context: |
 
   ## Domain
 
-  Domain facts are added here as they are settled: the terms, the actors and
-  the rules of the business. None is settled yet.
+  The domain is in `docs/domain.md`.
 
 rules:
   proposal:
@@ -66,7 +65,7 @@ rules:
     - "Next to it, name the change's rigor, lite or full, after OpenSpec's progressive rigor: full for a change to an API or a contract, a migration, security or privacy, or work across teams or repositories; lite for any other. A lite change is a proposal, its delta specs and its tasks, with a design only where there was a real alternative; a full one writes every artifact and is held to the budgets."
     - "A change that leaves every behavior as it is - a refactor, tooling, docs - declares `skip_specs: true` in its `.openspec.yaml` and writes no delta spec."
     - "Name the changes in flight the change builds on, in the order they land, or say it builds on `develop` alone."
-    - "Name the subject the change will land on `develop` with, in the Conventional Commits form `CLAUDE.md` gives - `feat(catalog): add a price filter`."
+    - "Name the subject the change will land on `develop` with, in the Conventional Commits form `.claude/rules/commits.md` gives - `feat(catalog): add a price filter`."
     - "Name every unmade decision the change rests on and propose it in Why; a proposal that quietly assumes one is not ready."
     - "If the Capabilities section cannot be delivered inside the spec budget, propose several changes instead of one and say in Why which one comes first."
     - "Why opens with one paragraph: the problem, its evidence in numbers or names, and why now. Decisions follow as bullets."

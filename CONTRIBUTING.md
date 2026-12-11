@@ -9,6 +9,8 @@ the projects it generates have both.
 | `copier.yml` | the questions and the task that runs `tasks/setup.sh` |
 | `versions.yml` | the generated project's tool versions, rendered into `template/` |
 | `template/` | everything that becomes the generated project |
+| `template/CLAUDE.md.jinja`, `template/.claude/rules/`, `template/openspec/config.yaml.jinja` | the process; `copier update` rewrites them in the project |
+| `template/docs/domain.md` | the domain's stub, written once; the project keeps it from then on |
 | `tasks/setup.sh` | sets the generated project up after `copier copy` |
 | `.github/` | CI and the release workflow |
 | `.mise/tasks/` | `check-workflow` and `release` |
@@ -46,7 +48,7 @@ GIT_CONFIG_COUNT=1 \
 
 A tool's version lives in `versions.yml` alone:
 `template/mise.toml.jinja` renders it, and so do the links to its docs
-in `template/CLAUDE.md.jinja`.
+in `template/.claude/rules/tools.md.jinja`.
 It changes together with `template/mise.lock` and `template/.mise/locks/`,
 which mise writes;
 never edit them by hand:
