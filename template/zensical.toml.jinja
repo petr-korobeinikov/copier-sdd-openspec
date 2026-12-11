@@ -1,0 +1,44 @@
+# https://zensical.org/docs/setup/basics/
+# No `nav`: a page joins the site by being written.
+# No `site_url` or `repo_url`: the site is built for this machine, not published.
+
+[project]
+site_name = {{ title | tojson }}
+site_description = {{ description | tojson }}
+
+[project.theme]
+language = {{ docs_language | tojson }}
+# Off, or every page loads its fonts from Google Fonts.
+font = false
+features = [
+  "content.code.annotate",
+  "content.code.copy",
+  "content.code.select",
+  "content.footnote.tooltips",
+  "content.tabs.link",
+  "content.tooltips",
+]
+
+# This table replaces Zensical's default set: it is that set
+# without math, mermaid and emoji, which load from another host.
+[project.markdown_extensions]
+abbr = {}
+admonition = {}
+attr_list = {}
+def_list = {}
+footnotes = {}
+md_in_html = {}
+toc.permalink = true
+pymdownx.betterem = {}
+pymdownx.caret = {}
+pymdownx.details = {}
+pymdownx.highlight = { anchor_linenums = true, line_spans = "__span", pygments_lang_class = true }
+pymdownx.inlinehilite = {}
+pymdownx.keys = {}
+pymdownx.magiclink = {}
+pymdownx.mark = {}
+pymdownx.smartsymbols = {}
+pymdownx.superfences = {}
+pymdownx.tabbed = { alternate_style = true, combine_header_slug = true }
+pymdownx.tasklist = { custom_checkbox = true }
+pymdownx.tilde = {}

@@ -6,6 +6,7 @@ _min_copier_version: "9.19.1"
 _subdirectory: template
 _skip_if_exists:
     - docs/domain.md
+    - docs/index.md
 _tasks:
     - command: [bash, "{{ _copier_conf.src_path }}/tasks/setup.sh"]
       when: "{{ _copier_operation == 'copy' }}"
@@ -22,3 +23,8 @@ ui:
     type: bool
     default: true
     help: Has a user interface (no for a server with only an API)
+
+docs_language:
+    type: str
+    default: en
+    help: Language of the docs/ pages, as a Zensical theme.language code

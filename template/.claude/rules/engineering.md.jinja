@@ -20,6 +20,8 @@ moves only by a change of its own,
 which keeps the old name working beside the new one
 while an older reader remains,
 and migrates what is stored rather than dropping it.
+The pages under `docs/` are written in `{{ docs_language }}`,
+the language `zensical.toml` gives the site.
 
 The deterministic core imports no {% if ui %}UI {% endif %}framework and is tested on the host;
 platform-specific code carries only what genuinely cannot be shared,
