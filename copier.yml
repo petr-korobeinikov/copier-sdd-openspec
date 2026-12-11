@@ -1,3 +1,6 @@
+---
+!include versions.yml
+---
 _subdirectory: template
 _tasks:
     - command: [bash, "{{ _copier_conf.src_path }}/tasks/setup.sh"]

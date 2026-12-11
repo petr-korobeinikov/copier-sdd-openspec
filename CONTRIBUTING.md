@@ -7,6 +7,7 @@ the projects it generates have both.
 | Path | Role |
 |---|---|
 | `copier.yml` | the questions and the task that runs `tasks/setup.sh` |
+| `versions.yml` | the generated project's tool versions, rendered into `template/` |
 | `template/` | everything that becomes the generated project |
 | `tasks/setup.sh` | sets the generated project up after `copier copy` |
 | `.github/` | CI and the release workflow |
@@ -43,11 +44,12 @@ GIT_CONFIG_COUNT=1 \
 
 ## Bump a Tool
 
-A tool's version in `template/mise.toml` changes together with
-`template/mise.lock` and `template/.mise/locks/`.
-mise writes both; never edit them by hand:
+A tool's version lives in `versions.yml` alone:
+`template/mise.toml.jinja` renders it.
+It changes together with `template/mise.lock` and `template/.mise/locks/`,
+which mise writes; never edit them by hand:
 
-1. Change the version in `template/mise.toml`.
+1. Change the version in `versions.yml`.
 2. Generate a project as in [Check a Change](#check-a-change).
 3. In the project, run `mise trust` and `mise lock`.
 4. Copy the project's `mise.lock` and `.mise/locks/` back into `template/`.
