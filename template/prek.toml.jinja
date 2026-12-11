@@ -45,6 +45,17 @@ entry = "mise exec -- openspec validate --archived --no-interactive"
 files = '^openspec/changes/archive/'
 pass_filenames = false
 
+# The strict build fails on any warning, a link to a missing page among them.
+# It builds the whole site, so it takes no filenames.
+[[repos.hooks]]
+id = "zensical"
+name = "zensical (the docs/ site builds strictly)"
+description = "Fix what the build names, such as a link to a missing page"
+language = "system"
+entry = "mise exec -- zensical build --strict"
+files = '^(docs/|zensical\.toml$)'
+pass_filenames = false
+
 {% if ui -%}
 [[repos]]
 repo = "builtin"

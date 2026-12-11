@@ -34,6 +34,6 @@ jobs:
         with:
           version: 2026.11.2
           cache: false
-          install_args: aqua:j178/prek
+          install_args: aqua:j178/prek aqua:astral-sh/uv pypi:zensical
           working_directory: ../project
       - run: mise exec -- prek run --all-files
