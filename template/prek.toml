@@ -49,6 +49,17 @@ entry = "mise exec -- openspec validate --archived --no-interactive"
 files = '^openspec/changes/archive/'
 pass_filenames = false
 
+# A spec names a design token, never its value: a number with a unit, or a window size.
+[[repos]]
+repo = "builtin"
+
+[[repos.hooks]]
+id = "deny-pattern"
+name = "specs (no dp, sp, px or pt values)"
+description = "Name the token, board or string key instead of the value; state the scenario as a relation"
+files = '^openspec/(specs|changes/.+/specs)/'
+args = ['\b\d+(\.\d+)?\s?(dp|sp|px|pt)\b', '\b\d+\s?(x|×|by)\s?\d+\s?(dp|pt)\b']
+
 # A subject over 72 characters wraps in `git log --oneline`. The pattern reads the subject
 # as git stores it: past the blank and #-comment lines a squash or a template opens with,
 # in characters rather than bytes, and without the trailing whitespace git strips — the

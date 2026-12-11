@@ -58,6 +58,10 @@ whenever `openspec/` changes:
 `openspec validate --specs --strict` over every spec,
 and `openspec validate --archived`,
 which refuses an archived change with a task left unticked.
+A `deny-pattern` over `openspec/specs/` and every change's `specs/`
+refuses a number with a unit — `16 dp`, `1.5sp`, `12 px`, `10 pt` —
+and a window size such as `640 by 375 dp`:
+a spec names the design's token instead.
 
 One more builtin, `deny-pattern`, reads the commit message
 and refuses a subject over 72 characters,
