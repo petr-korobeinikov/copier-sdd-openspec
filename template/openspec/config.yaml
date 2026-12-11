@@ -223,6 +223,7 @@ rules:
     - "Why opens with one paragraph: the problem, its evidence in numbers or names, and why now. Decisions follow as bullets."
     - "A dependency's audit is a table - version, license, source, known vulnerabilities, transitive artifacts - with prose only for a finding."
   specs:
+    - "A capability lives under its domain, a feature area or bounded context of the product: `openspec/specs/<domain>/<capability>/spec.md`, as in `identity/user-auth`. A new domain is a decision the operator approves explicitly, proposed in Why like any other."
     - "A spec whose requirements will not fit the budget is split along capability boundaries - the overflow becomes its own spec, or its own change when it carries tasks of its own."
     - "Every requirement must be verifiable as written; if the check cannot be named, the requirement is not specific enough yet."
     - "A requirement names the design's token, board or string key, never its value: sizes, colors, durations and texts live in the design system, the strings files and design.md, and a scenario checks against the board by name."
