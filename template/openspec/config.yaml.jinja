@@ -1,7 +1,6 @@
+# https://github.com/Fission-AI/OpenSpec/blob/v{{ openspec_version }}/docs/customization.md
 schema: spec-driven
 
-# Project context. Injected into every artifact instruction and into the
-# apply / archive operations.
 context: |
   ## Working agreement
 
@@ -60,7 +59,6 @@ context: |
   Domain facts are added here as they are settled: the terms, the actors and
   the rules of the business. None is settled yet.
 
-# Per-artifact rules, additive to the schema's own guidance.
 rules:
   proposal:
     - "Use a kebab-case change id that is also a valid git branch name; implemented on a branch, the change takes it as `feature/<id>`."
@@ -106,7 +104,6 @@ rules:
     - "A count the changes in flight change, such as a test total, is the base plus their deltas, marked expected."
     - "A full change's tasks run to 600 words as planned, and the notes under a finished task to three lines."
 
-# Per-operation advisory guidance. Only `apply` and `archive` are supported.
 operations:
   apply:
     guidance:

@@ -1,4 +1,5 @@
 #!/bin/sh
+# https://mise.jdx.dev/tasks/file-tasks.html
 #MISE description="Run ci.yml's jobs through act, contained"
 set -eu
 

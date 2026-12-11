@@ -1,4 +1,5 @@
 #!/bin/sh
+# https://mise.jdx.dev/tasks/file-tasks.html
 #MISE description="Commit the changelog of the next release on main, tag it and push both to origin"
 set -eu
 
