@@ -15,3 +15,8 @@ title:
 description:
     type: str
     help: Description
+
+ui:
+    type: bool
+    default: true
+    help: Has a user interface (no for a server with only an API)

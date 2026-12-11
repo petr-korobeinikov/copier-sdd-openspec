@@ -5,9 +5,9 @@ context: |
   ## Working agreement
 
   The reader is a peer, not a customer: a senior engineer. No basics, no
-  hand-holding, no restating what the code already says. Name the trade-off instead of listing every
-  option. Push back on a decision that looks wrong and say why; silent
-  agreement is worse than an argument.
+  hand-holding, no restating what the code already says. Name the trade-off
+  instead of listing every option. Push back on a decision that looks wrong
+  and say why; silent agreement is worse than an argument.
 
   This project is young and most of it is undecided. A rule is written here
   only once it has been settled, and everything absent is still open. Do not
@@ -31,10 +31,11 @@ context: |
   capability boundaries; a scenario is never dropped to fit.
 
   A capability is a behavior: its id names a subject of the domain or an
-  action of the user (`catalog-browsing`, `subscription-access`), never a UI
-  element, a window size or a look. How the product looks lives in the
-  design system - its tokens, grid and boards; test data lives in fixtures,
-  and process rules in `CLAUDE.md`. None of them is a capability.
+  action of the user (`catalog-browsing`, `subscription-access`){% if ui %},
+  never a UI element, a window size or a look. How the product looks lives
+  in the design system - its tokens, grid and boards{% endif %}. Test data
+  lives in fixtures, and process rules in `CLAUDE.md`. None of them is a
+  capability.
 
   ## Writing
 
@@ -73,22 +74,29 @@ rules:
     - "A full change's proposal runs to 600 words at most."
   specs:
     - "A capability lives under its domain, a feature area or bounded context of the product: `openspec/specs/<domain>/<capability>/spec.md`, as in `identity/user-auth`. A new domain is a decision the operator approves explicitly, proposed in Why like any other."
+{%- if ui %}
     - "A capability id never ends in `-layout`, `-look`, `-narrow-layout` or `-upright-layout` and never names a UI component (`main-button`, `titled-card`); test data and process rules get no spec at all."
-    - "A spec whose requirements will not fit the budget first sheds what is implementation - geometry, components, an API. Only what still will not fit is split, along behavior: the overflow becomes its own spec, or its own change when it carries tasks of its own, and never a spec per window size or per screen."
+{%- else %}
+    - "Test data and process rules get no spec at all."
+{%- endif %}
+    - "A spec whose requirements will not fit the budget first sheds what is implementation - {% if ui %}geometry, components, {% endif %}an API. Only what still will not fit is split, along behavior: the overflow becomes its own spec, or its own change when it carries tasks of its own{% if ui %}, and never a spec per window size or per screen{% endif %}."
     - "Every requirement must be verifiable as written; if the check cannot be named, the requirement is not specific enough yet."
-    - "A requirement names the design's token, board or string key, never its value: sizes, colors, durations and texts live in the design system, the strings files and design.md, and a scenario checks against the board by name. A scenario names its test data by what it is - a name too long for one line, a cart of four items - never by its values, which live in the fixtures."
-    - "A number enters a spec only where it is the behavior itself - a threshold, a limit, a count - and the plan cites the source that settles it. A scenario's THEN states what is observed as an invariant or a relation - inside the safe area, overlapping nothing, a touch target no smaller than its minimum-size token, an order, a count, a state - never a coordinate, a window size in dp or a drawing path."
-    - "State the behavior, not the API that renders it: a requirement naming a UI framework type or a platform SDK belongs in design instead."
+    - "A requirement names a value by its key, never the value itself: the value lives in its source, and a scenario checks against that source by name.{% if ui %} For the look the source is the design system - a token, a board or a string key: sizes, colors, durations and texts live in the design system, the strings files and design.md.{% endif %} A scenario names its test data by what it is - a name too long for one line, a cart of four items - never by its values, which live in the fixtures."
+    - "Likewise a requirement names a contract's operation or schema type - in `schema.graphqls`, an OpenAPI document or a protobuf file - and never retells its fields, their types, its response codes or bodies: the schema is the contract, and a scenario checks a response by the operation's name and by the behavior it observes."
+    - "A number enters a spec only where it is the behavior itself - a threshold, a limit, a count - and the plan cites the source that settles it.{% if ui %} A scenario's THEN states what is observed as an invariant or a relation - inside the safe area, overlapping nothing, a touch target no smaller than its minimum-size token, an order, a count, a state - never a coordinate, a window size in dp or a drawing path.{% endif %}"
+    - "State the behavior, not the framework that implements it: a requirement naming a framework type or a platform SDK belongs in design instead."
     - "A requirement a change in flight also changes is MODIFIED from that change's text, carried whole."
     - "A spec that creates a capability opens with its `## Purpose`, 50 characters at least: the archive writes it into the new main spec, and `--strict` refuses the placeholder written otherwise."
     - "A change that removes a capability's last requirement retires the capability: its `.openspec.yaml` declares `retire_capabilities: true` beside `schema:`, the main spec holds nothing outside its title, `## Purpose` and its requirement blocks, and the proposal names the retirement - without the flag the archive aborts."
     - "In a full change, each spec document runs to 500 words at most."
   design:
-    - "Say which layer the behavior lands in - the core, the UI above it, or platform-specific code."
+    - "Say which layer the behavior lands in - the core{% if ui %}, the UI above it,{% endif %} or platform-specific code."
     - "Anything placed in platform-specific code carries the reason it cannot be shared; being easier to write there is not one."
+{%- if ui %}
     - "Keep the rules out of the UI: a behavior that can only be described by pointing at a UI component belongs in the core instead."
     - "A screen is assembled from UI components that each do one thing and are named for it; a screen written as a single component keeps its seams inside it."
-    - "State how each component is tested and name the seam that makes it possible; a design with no test seam is not done."
+{%- endif %}
+    - "State how each {% if ui %}component{% else %}part{% endif %} is tested and name the seam that makes it possible; a design with no test seam is not done."
     - "Name each type's one job in a sentence with no \"and\"; needing one means the design holds two types."
     - "Look each new type's role up in the platform's official guide or the pattern's canonical source, cited by link in the design, and check its name against the naming rules in `.claude/rules/engineering.md` before it enters the design - a role a pattern names keeps its word (`OrderRepository`, not `OrderStore`), a type doing a job takes its agent noun, an implementation puts what it rests on first; a name recorded among the operator's decisions is checked all the same."
     - "Record a decision only where there was a real alternative; a design with none says so in one line instead of filling its sections."
@@ -107,7 +115,9 @@ operations:
   apply:
     guidance:
       - "Run red-green-refactor per task: write the test, run it and see it fail for the right reason, then write the code that makes it pass."
+{%- if ui %}
       - "Red-green-refactor is the rule for the business logic; a UI component that only renders the state it is handed is not held to it, and a UI component that needs a test of its own is one holding logic that belongs in the core. A test asserts no coordinate, size or color: a layout is held by its scenarios' invariants and by snapshots with a tolerance, as `.claude/rules/engineering.md` requires."
+{%- endif %}
       - "Tests for the core run on the host; needing a simulator or a device to check core behavior is a signal the logic sits in the wrong layer."
       - "Never mark a task complete while a test is failing or skipped; report the failure instead."
       - "If implementation reveals the change is wider than its specs described, stop and raise it for a split rather than growing the specs to match."

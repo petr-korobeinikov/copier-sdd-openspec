@@ -42,7 +42,8 @@ Generate the project:
 mise exec -- copier copy --trust gh:petr-korobeinikov/copier-sdd-openspec ../my-project
 ```
 
-Copier asks for the project's title and description,
+Copier asks for the project's title and description
+and whether it has a user interface,
 then runs `tasks/setup.sh` in the new project.
 The script installs the toolchain, runs `openspec init`,
 sets up git-flow and installs the hooks.
@@ -83,6 +84,9 @@ for this run:
 with `all`, each ignored file of the project becomes an argument
 of Copier's call to git,
 and build output alone overflows the system's argument limit.
+
+A project generated without a user interface gets one
+by adding `--data ui=true` to the command.
 
 ## Contributing and Security
 

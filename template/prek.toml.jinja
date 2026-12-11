@@ -45,6 +45,7 @@ entry = "mise exec -- openspec validate --archived --no-interactive"
 files = '^openspec/changes/archive/'
 pass_filenames = false
 
+{% if ui -%}
 [[repos]]
 repo = "builtin"
 
@@ -55,6 +56,7 @@ description = "Name the token, board or string key instead of the value; state t
 files = '^openspec/(specs|changes/.+/specs)/'
 args = ['\b\d+(\.\d+)?\s?(dp|sp|px|pt)\b', '\b\d+\s?(x|×|by)\s?\d+\s?(dp|pt)\b']
 
+{% endif -%}
 # A subject over 72 characters wraps in `git log --oneline`.
 [[repos]]
 repo = "builtin"

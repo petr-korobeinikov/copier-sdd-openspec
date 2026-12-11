@@ -60,7 +60,7 @@ never edit them by hand:
 
 `.github/workflows/ci.yml` runs on every push to `main`, on every pull request,
 and from `release.yml` on every release tag.
-Its one job, `hygiene`:
+Its one job, `hygiene`, runs once for each answer to the `ui` question:
 
 1. generates a project from the commit under test
    with `.github/actions/generate`,
