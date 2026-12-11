@@ -6,6 +6,8 @@ paths:
   - "**/*.go"
   - "**/*.rs"
   - "**/*.cue"
+  - "**/*.gd"
+  - "**/*.cs"
 ---
 
 # Engineering
