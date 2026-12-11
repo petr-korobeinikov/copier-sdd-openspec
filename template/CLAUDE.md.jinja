@@ -278,7 +278,7 @@ since a call that captures itself can wait forever.
 ## Commits and releases
 
 The `commit-msg` hooks in `prek.toml` hold a message to Conventional Commits,
-a subject of 72 characters at most, and no line crediting an AI agent or model.
+a subject of 72 characters at most, and nothing after the subject.
 What they do not check:
 
 - the scope names the area of code or the tracker's task id —
@@ -287,12 +287,7 @@ What they do not check:
 - the subject is in English, in the imperative mood, lowercase after the prefix,
   without a closing period, and 50 characters where it can be.
 
-Whether a commit carries a body is the operator's call:
-ask before the first commit of the project's own work —
-git-flow's `Initial commit` is not one —
-and replace this sentence with the answer.
-A body follows the subject after a blank line,
-and trailers close the message after another.
+A commit message is its subject alone: no body, no trailers.
 
 A release is named `YYYY.M.MICRO`:
 the year, the month without a leading zero,

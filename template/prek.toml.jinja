@@ -62,7 +62,7 @@ repo = "builtin"
 [[repos.hooks]]
 id = "deny-pattern"
 name = "commit subject (72 characters at most)"
-description = "Shorten the subject; anything more goes in the body, after a blank line"
+description = "Shorten the subject"
 stages = ["commit-msg"]
 args = ["--multiline", '\A(?:[ \t]*\n|#[^\n]*\n)*[^#\n][^\n]{71}[^\n]*\S']
 
@@ -73,9 +73,11 @@ description = "Write the subject as type(scope): description, as in feat(catalog
 stages = ["commit-msg"]
 args = ["--multiline", '\A(?:[ \t]*\n|#[^\n]*\n)*(?![a-z]+(?:\([^()\n]+\))?!?: \S|Merge |Revert "|(?:fixup|squash|amend)! )[^#\n]']
 
+# A message is checked before git's cleanup: `#` lines and, with `-v`, the diff below the scissors line
+# are still in it. The one body line git writes itself, on `git revert`, passes.
 [[repos.hooks]]
 id = "deny-pattern"
-name = "commit trailers (no AI agent or model)"
-description = "Drop the line that credits an AI agent or a model; other trailers stay. A `Key: ` line naming one in another sense, as `Pagination: the cursor`, is refused too: reword it"
+name = "commit message (subject alone)"
+description = "Drop every line after the subject: no body, no trailers"
 stages = ["commit-msg"]
-args = ["--multiline", '(?i)\n(?!#)(?:[a-z][\w-]*:[ \t]|[^\n]*\bgenerated (?:with|by)\b)[^\n]*?\b(?:claude|anthropic|openai|chatgpt|gpt-?\d|copilot|gemini|codex|cursor|windsurf|aider|devin)\b']
+args = ["--multiline", '\A(?:[ \t]*\n|#[^\n]*\n)*[^#\n][^\n]*(?:\n(?:[ \t]*|#(?! -{24} >8 -{24}$)[^\n]*|This reverts commit [0-9a-f]{40,64}\.))*\n(?!#|This reverts commit [0-9a-f]{40,64}\.$)[^\n]*\S']

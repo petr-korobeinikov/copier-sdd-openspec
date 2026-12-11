@@ -17,7 +17,7 @@ driven through Claude Code.
 | Rules | `CLAUDE.md` for sessions, planning, implementation and commits; `openspec/config.yaml` for the artifacts |
 | Toolchain | Node, the OpenSpec CLI, git-flow-next and prek, pinned by [mise](https://mise.jdx.dev) in `mise.toml` and `mise.lock` |
 | Branches | git-flow, classic model: `main` and `develop`; feature and bugfix branches squash onto `develop` |
-| Hooks | [prek](https://prek.j178.dev/): file hygiene, OpenSpec validation, a commit subject of 72 characters at most, Conventional Commits, no line crediting an AI agent |
+| Hooks | [prek](https://prek.j178.dev/): file hygiene, OpenSpec validation, a commit subject of 72 characters at most, Conventional Commits, a message of the subject alone |
 | Agent skills | [petr-korobeinikov/skills](https://github.com/petr-korobeinikov/skills), installed into `.claude/skills/` and not committed |
 
 ## Requirements
