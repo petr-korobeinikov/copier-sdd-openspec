@@ -207,6 +207,14 @@ read from the assertion's signature, never guessed from an argument's
 shape or an IDE's warning, and where the language names arguments, the
 call names both (`assertEquals(expected = 3, actual = cart.size)`).
 
+A test checks behavior, never rendering: no assertion holds a coordinate,
+a size or a color, and where a value is a token, the test reads the token
+rather than repeating its number. A layout is held by the invariants its
+scenarios state - inside the safe area, overlapping nothing, no smaller
+than the minimum-size token, an order, a count - and by snapshot tests with
+a tolerance, on one device per window size class. Tests go where the risk
+is, not one per scenario.
+
 A type does one job, stated in one sentence with no "and"; outgrowing a
 screen is a signal to look for the seam, never a license to split by moving
 code to a second file. Identifiers are spelled in full - types, properties,

@@ -111,7 +111,7 @@ operations:
   apply:
     guidance:
       - "Run red-green-refactor per task: write the test, run it and see it fail for the right reason, then write the code that makes it pass."
-      - "Red-green-refactor is the rule for the business logic; a UI component that only renders the state it is handed is not held to it, and a UI component that needs a test of its own is one holding logic that belongs in the core."
+      - "Red-green-refactor is the rule for the business logic; a UI component that only renders the state it is handed is not held to it, and a UI component that needs a test of its own is one holding logic that belongs in the core. A test asserts no coordinate, size or color: a layout is held by its scenarios' invariants and by snapshots with a tolerance, as `CLAUDE.md` requires under Engineering."
       - "Tests for the core run on the host; needing a simulator or a device to check core behavior is a signal the logic sits in the wrong layer."
       - "Never mark a task complete while a test is failing or skipped; report the failure instead."
       - "If implementation reveals the change is wider than its specs described, stop and raise it for a split rather than growing the specs to match."
