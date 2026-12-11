@@ -236,7 +236,6 @@ the sources carry the name, never the `v`.
 
 ## Generated files
 
-The `openspec` and `openspec-*` skills under `.agents/skills/` and their links under `.claude/skills/` are generated —
-regenerate them via `mise exec -- openspec update`, don't hand-edit.
-`openspec update` writes the workflows the global profile of whoever runs it selects,
-so it is run only from a profile that keeps `verify`.
+`permissions.deny` in `.claude/settings.json` keeps the session from editing the OpenSpec skills;
+regenerate them with `mise exec -- openspec update`,
+run only from a global profile that keeps `verify`.

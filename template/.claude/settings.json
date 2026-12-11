@@ -1,0 +1,12 @@
+{
+  "permissions": {
+    "deny": [
+      "Edit(/.agents/skills/openspec/**)",
+      "Edit(/.agents/skills/openspec-*/**)",
+      "Edit(/.agents/skills/.openspec-target)",
+      "Edit(/.claude/skills/openspec/**)",
+      "Edit(/.claude/skills/openspec-*/**)",
+      "Edit(/.claude/commands/opsx/**)"
+    ]
+  }
+}
