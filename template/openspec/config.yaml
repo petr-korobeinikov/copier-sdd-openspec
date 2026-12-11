@@ -77,6 +77,7 @@ rules:
     - "State the behavior, not the API that renders it: a requirement naming a UI framework type or a platform SDK belongs in design instead."
     - "A requirement a change in flight also changes is MODIFIED from that change's text, carried whole."
     - "A spec that creates a capability opens with its `## Purpose`, 50 characters at least: the archive writes it into the new main spec, and `--strict` refuses the placeholder written otherwise."
+    - "A change that removes a capability's last requirement retires the capability: its `.openspec.yaml` declares `retire_capabilities: true` beside `schema:`, the main spec holds nothing outside its title, `## Purpose` and its requirement blocks, and the proposal names the retirement - without the flag the archive aborts."
     - "In a full change, each spec document runs to 500 words at most."
   design:
     - "Say which layer the behavior lands in - the core, the UI above it, or platform-specific code."
