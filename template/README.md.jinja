@@ -9,29 +9,9 @@ OpenSpec, git-flow-next, and prek on generation.
 
 ## Workflow
 
-`CLAUDE.md` holds the process; in short:
-
-A Claude Code session carries one change from its plan to its commit,
-and commits everything it wrote before `/clear`.
-
-**Planning.**
-A plan is one OpenSpec change, written on the branch its code will take
-and reviewed before any code is written;
-the work edits it wherever it proves wrong.
-Several can be planned at once, one agent per plan;
-a set of changes that depend on each other is better not planned ahead.
-
-**Implementation.**
-A change reaches `develop` as one commit with all of it:
-code, tests and, for a planned change, its specs and archived plan.
-A simple change is made right on `develop`;
-a complex one runs on its own branch,
-where commits follow the work until the finish squashes them:
-
-```shell
-git flow feature start <id>
-git flow feature finish <id> --squash-message "<the subject its proposal names>"
-```
+The process is set in `CLAUDE.md`
+and runs on [OpenSpec {{ openspec_version }}](https://github.com/Fission-AI/OpenSpec/tree/v{{ openspec_version }}/docs):
+how a change is planned, where it is built and how it lands.
 
 Browse specs and changes with `mise exec -- openspec view`.
 
