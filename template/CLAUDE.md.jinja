@@ -70,8 +70,11 @@ unless it leaves every spec true.
   `feature/<id>`, started with `git flow feature start <id>` before the proposal, for any other.
   Planning starts with a clean tree,
   and each artifact follows what `openspec instructions <artifact> --change <id>` returns.
+  A change with a problem but not yet a plan starts with `/opsx:explore`
+  ([Explore First](https://github.com/Fission-AI/OpenSpec/blob/v{{ openspec_version }}/docs/explore.md)):
+  it reads, compares and asks, writes no code, and needs no yes.
   A fact the docs and the code cannot settle is probed before the plan is reviewed,
-  only with the operator's yes;
+  only with the operator's yes when the probe runs or writes anything;
   no task checks an assumption the plan rests on, and none ends in "else replan".
 - **Before writing, the session says how hard the change is, and why, in one line,
   and offers the model and effort for it:**
@@ -157,7 +160,15 @@ unless it leaves every spec true.
   nothing is squashed while the work goes on.
   `git flow feature finish <id> --squash-message "<the proposal's subject>"` lands the branch as its one commit:
   `.gitflow` squashes features, and only the flag gives the subject.
-- **Once the last task is done, `/opsx:archive` archives the change**
+- **Once the last task is done, `/opsx:verify` checks the code against the plan** —
+  the second of the two reviews in [Reviewing a Change](https://github.com/Fission-AI/OpenSpec/blob/v{{ openspec_version }}/docs/reviewing-changes.md),
+  after the apply and before the archive.
+  What it reports is fixed in the code, or in the artifacts where the code is right.
+  It is one of OpenSpec's expanded workflows:
+  where `.claude/skills/` has no `openspec-verify-change`,
+  the session asks the operator to select it with `openspec config profile`
+  and to run `openspec update`.
+- **Then `/opsx:archive` archives the change**
   ([Commands](https://github.com/Fission-AI/OpenSpec/blob/v{{ openspec_version }}/docs/commands.md#opsxarchive)):
   it merges the change's delta specs into `openspec/specs/`,
   holding the merged specs to `rules.specs`,
@@ -171,7 +182,7 @@ unless it leaves every spec true.
   each commit on `feature/<id>` was reviewed as it was made,
   so on the operator's word to finish the session archives the change,
   commits it and runs the `git flow feature finish` above, its `--squash-message` included.
-  The apply skill's offer of a review before archiving is skipped.
+  The apply skill's offer of a review before archiving is answered by `/opsx:verify`.
 - **A stop** — a decision the plan did not make, or a change wider than its specs —
   is raised with the operator, and the work waits for the answer.
   A decision goes into the artifact it belongs to, and the work goes on in the same session;
@@ -363,3 +374,5 @@ The sources carry the name, never the `v`.
 
 The `openspec` and `openspec-*` skills under `.agents/skills/` and their links under `.claude/skills/` are generated —
 regenerate them via `mise exec -- openspec update`, don't hand-edit.
+`openspec update` writes the workflows the global profile of whoever runs it selects,
+so it is run only from a profile that keeps `verify`.

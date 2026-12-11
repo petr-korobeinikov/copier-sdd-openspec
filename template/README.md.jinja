@@ -53,6 +53,12 @@ Every file-hygiene hook is one of prek's own Rust implementations —
 and pins no third-party revs:
 there is nothing to `prek update`, and nothing extra to audit.
 
+Two local hooks run the pinned OpenSpec through mise
+whenever `openspec/` changes:
+`openspec validate --specs --strict` over every spec,
+and `openspec validate --archived`,
+which refuses an archived change with a task left unticked.
+
 One more builtin, `deny-pattern`, reads the commit message
 and refuses a subject over 72 characters,
 so that `git log --oneline` gives each commit one line.

@@ -27,6 +27,28 @@ hooks = [
   { id = "check-xml" },
 ]
 
+# The hooks run outside any shell mise has activated, so mise puts the pinned openspec on PATH.
+[[repos]]
+repo = "local"
+
+[[repos.hooks]]
+id = "openspec-specs"
+name = "openspec specs (strict)"
+description = "Fix the spec openspec validate names"
+language = "system"
+entry = "mise exec -- openspec validate --specs --strict --no-interactive"
+files = '^openspec/'
+pass_filenames = false
+
+[[repos.hooks]]
+id = "openspec-archived"
+name = "openspec archived changes (every task ticked)"
+description = "Finish the tasks the archived change left unticked"
+language = "system"
+entry = "mise exec -- openspec validate --archived --no-interactive"
+files = '^openspec/changes/archive/'
+pass_filenames = false
+
 # A subject over 72 characters wraps in `git log --oneline`. The pattern reads the subject
 # as git stores it: past the blank and #-comment lines a squash or a template opens with,
 # in characters rather than bytes, and without the trailing whitespace git strips — the
