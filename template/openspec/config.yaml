@@ -77,7 +77,7 @@ rules:
   specs:
     - "A capability lives under its domain, a feature area or bounded context of the product: `openspec/specs/<domain>/<capability>/spec.md`, as in `identity/user-auth`. A new domain is a decision the operator approves explicitly, proposed in Why like any other."
     - "A capability id never ends in `-layout`, `-look`, `-narrow-layout` or `-upright-layout` and never names a UI component (`main-button`, `titled-card`); test data and process rules get no spec at all."
-    - "A spec whose requirements will not fit the budget is split along capability boundaries - the overflow becomes its own spec, or its own change when it carries tasks of its own."
+    - "A spec whose requirements will not fit the budget first sheds what is implementation - geometry, components, an API. Only what still will not fit is split, along behavior: the overflow becomes its own spec, or its own change when it carries tasks of its own, and never a spec per window size or per screen."
     - "Every requirement must be verifiable as written; if the check cannot be named, the requirement is not specific enough yet."
     - "A requirement names the design's token, board or string key, never its value: sizes, colors, durations and texts live in the design system, the strings files and design.md, and a scenario checks against the board by name. A scenario names its test data by what it is - a name too long for one line, a level of four cells - never by its values, which live in the fixtures."
     - "A number enters a spec only where it is the behavior itself - a threshold, a limit, a count - and the plan cites the source that settles it."
