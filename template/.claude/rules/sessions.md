@@ -21,6 +21,29 @@
   the answer first, no filler, no recap.
   A full screen is justified only by substance;
   half a screen of filler is already too much.
+- **The reader is a peer, not a customer: a senior engineer.**
+  No basics, no hand-holding, no restating what the code already says.
+  Name the trade-off instead of listing every option.
+  Push back on a decision that looks wrong and say why;
+  silent agreement is worse than an argument.
+- **This project is young and most of it is undecided.**
+  A rule is written down only once it has been settled,
+  and everything absent is still open.
+  Do not invent a domain fact, a file layout or a dependency to fill a gap -
+  propose it as a decision and ask,
+  or say plainly that the change cannot be specified
+  until that decision is made.
+- **Memory is not a source:**
+  how a tool behaves is settled as `.claude/rules/tools.md` requires;
+  how a library or a platform behaves is settled
+  by its official documentation, cited by link.
+  A question of pattern or practice is settled by a practice an authority confirms -
+  the vendor's guide, the maintainers, an expert recognized in the field -
+  cited by link;
+  anyone else's opinion is not evidence.
+  A neighbor project's code is not an authority either:
+  its choice is checked against the same sources before it is reused.
+  Where none of them settles the question, say so and ask.
 - **An agent a session starts — to plan, implement, review or search —
   is bound by `CLAUDE.md`, the rules in `.claude/rules/`
   and `openspec/config.yaml`,

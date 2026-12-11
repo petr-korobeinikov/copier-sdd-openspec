@@ -7,12 +7,11 @@ unless it leaves every spec true.
 The process is in `.claude/rules/`, which loads in every session,
 save `engineering.md`, which loads once the session opens a file its `paths` names;
 the rules for OpenSpec's artifacts are in `openspec/config.yaml`,
-and the domain is in `docs/domain.md`, both imported below.
+which OpenSpec hands over through `openspec instructions`,
+and the domain is in `docs/domain.md`, imported below.
 `CLAUDE.md`, the template's rules and `openspec/config.yaml`
 belong to the template: `copier update` rewrites them,
 so the session never edits them.
 The project's own rules go in `.claude/rules/project-*.md`.
-
-@openspec/config.yaml
 
 @docs/domain.md
