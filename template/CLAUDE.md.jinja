@@ -22,6 +22,7 @@ unless it leaves every spec true.
 
   The versions are the ones `mise.toml` pins;
   mise and Copier are not pinned by the project, so theirs are the current docs.
+  OpenSpec's docs call a workflow `/opsx:<id>`; here it is the `openspec-*` skill [Supported Tools](https://github.com/Fission-AI/OpenSpec/blob/v{{ openspec_version }}/docs/supported-tools.md#generated-skill-names) maps it to.
 
 - **The toolchain is pinned in `mise.toml` with every version in full,
   and `mise.lock` is written only by mise:**
@@ -69,7 +70,7 @@ unless it leaves every spec true.
   `develop` for a simple change,
   `feature/<id>`, started with `git flow feature start <id>` before the proposal, for any other.
   Planning starts from a clean tree, and each artifact follows `openspec instructions <artifact> --change <id>`;
-  a problem with no plan yet starts with `/opsx:explore`.
+  a problem with no plan yet starts with the `openspec-explore` skill.
   A fact the docs and the code cannot settle is probed before the review,
   with the operator's yes when the probe runs or writes anything;
   no task checks an assumption the plan rests on, and none ends in "else replan".
@@ -136,7 +137,7 @@ unless it leaves every spec true.
   each green and in the order a reviewer reads them, none squashed on the way.
   `git flow feature finish <id> --squash-message "<the proposal's subject>"` lands the branch:
   `.gitflow` squashes features, and only the flag gives the subject.
-- **After the last task comes `/opsx:verify`, then `/opsx:archive`**
+- **After the last task comes the `openspec-verify-change` skill, then `openspec-archive-change`**
   ([Reviewing a Change](https://github.com/Fission-AI/OpenSpec/blob/v{{ openspec_version }}/docs/reviewing-changes.md), [Commands](https://github.com/Fission-AI/OpenSpec/blob/v{{ openspec_version }}/docs/commands.md)),
   its offer to sync the specs taken,
   inside the change's one commit, or its last commit before the finish.
