@@ -45,7 +45,8 @@ GIT_CONFIG_COUNT=1 \
 ## Bump a Tool
 
 A tool's version lives in `versions.yml` alone:
-`template/mise.toml.jinja` renders it.
+`template/mise.toml.jinja` renders it, and so do the links to its docs
+in `template/CLAUDE.md.jinja`.
 It changes together with `template/mise.lock` and `template/.mise/locks/`,
 which mise writes; never edit them by hand:
 

@@ -4,6 +4,25 @@ Spec-driven development on **OpenSpec**, Claude-only:
 a change is planned as an OpenSpec change before its code is written,
 unless it leaves every spec true.
 
+## Tools
+
+- **A tool is used as its official documentation for the pinned version says.**
+  Before a command, flag, file format or workflow step the session has not just read in that documentation,
+  it reads it there, cites the link and only then acts.
+  It never guesses, never recalls from memory and never borrows from a neighbor project.
+  Where the documentation does not settle the question, the session stops and asks.
+
+  | Tool | Documentation |
+  | --- | --- |
+  | OpenSpec | <https://github.com/Fission-AI/OpenSpec/tree/v{{ openspec_version }}/docs> |
+  | git-flow-next | <https://github.com/gittower/git-flow-next/tree/v{{ git_flow_next_version }}/docs> |
+  | prek | <https://github.com/j178/prek/tree/v{{ prek_version }}/docs> |
+  | mise | <https://mise.jdx.dev/> |
+  | Copier | <https://copier.readthedocs.io/en/stable/> |
+
+  The versions are the ones `mise.toml` pins;
+  mise and Copier are not pinned by the project, so theirs are the current docs.
+
 ## Sessions
 
 - **A session plans or implements, never both,
