@@ -1,6 +1,6 @@
 # Researching
 
-Memory is never a source, without exception:
+What a model recalls from its training is never a source, without exception:
 nothing recalled is stated, written down or acted on
 until a source below confirms it.
 How a tool behaves is settled as `.claude/rules/tooling.md` requires;
