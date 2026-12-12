@@ -1,13 +1,18 @@
 #!/bin/sh
 # https://mise.jdx.dev/tasks/file-tasks.html
-#MISE description="Write every OpenSpec workflow skill into the project, whatever the machine's global OpenSpec profile"
+#MISE description="""\
+#MISE   Write every OpenSpec workflow skill into the project, \
+#MISE   whatever the machine's global OpenSpec profile"""
 set -eu
 
-config_home=$(mktemp -d)
-trap 'rm -rf "$config_home"' EXIT
+isolate_config() {
+  config_home=$(mktemp -d)
+  trap 'rm -rf "$config_home"' EXIT
+}
 
-mkdir "$config_home/openspec"
-cat >"$config_home/openspec/config.json" <<'JSON'
+write_profile() {
+  mkdir "$config_home/openspec"
+  cat >"$config_home/openspec/config.json" <<'JSON'
 {
   "profile": "custom",
   "workflows": [
@@ -26,10 +31,17 @@ cat >"$config_home/openspec/config.json" <<'JSON'
   ]
 }
 JSON
+}
 
-XDG_CONFIG_HOME=$config_home openspec init \
-  --tools claude \
-  --scope project \
-  --force \
-  --profile custom \
-  --no-animation
+init_openspec() {
+  XDG_CONFIG_HOME=$config_home openspec init \
+    --tools claude \
+    --scope project \
+    --force \
+    --profile custom \
+    --no-animation
+}
+
+isolate_config
+write_profile
+init_openspec

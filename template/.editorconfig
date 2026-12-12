@@ -12,6 +12,9 @@ trim_trailing_whitespace = true
 [*.{yml,yaml,json,toml}]
 indent_size = 2
 
+[{*.sh,*.bash,.mise/tasks/**}]
+indent_size = 2
+
 [*.md]
 # A trailing double space is a Markdown hard line break.
 trim_trailing_whitespace = false

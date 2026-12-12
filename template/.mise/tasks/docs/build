@@ -1,4 +1,6 @@
 #!/bin/sh
 # https://mise.jdx.dev/tasks/file-tasks.html
-#MISE description="Build the docs/ site into the git-ignored site/, failing on any warning, as the hook does"
+#MISE description="""\
+#MISE   Build the docs/ site into the git-ignored site/, \
+#MISE   failing on any warning, as the hook does"""
 exec zensical build --strict
