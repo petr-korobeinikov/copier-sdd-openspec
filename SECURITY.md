@@ -23,8 +23,9 @@ so fixes are best-effort.
 
 ## What Generating Runs
 
-The template uses a task, one of the features Copier calls unsafe,
+The template uses a task and a migration, features Copier calls unsafe,
 so `copier copy` and `copier update` need `--trust`.
+The migration runs `mise run openspec:skills` once, in the project, after each `copier update`.
 The task runs `tasks/setup.sh` once, in the new project, on `copier copy` only.
 The script runs, in order:
 

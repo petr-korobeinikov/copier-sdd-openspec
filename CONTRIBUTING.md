@@ -6,7 +6,7 @@ the projects it generates have both.
 
 | Path | Role |
 |---|---|
-| `copier.yml` | the questions and the task that runs `tasks/setup.sh` |
+| `copier.yml` | the questions, the task that runs `tasks/setup.sh` and the migration that rewrites the OpenSpec skills on update |
 | `versions.yml` | the generated project's tool versions, rendered into `template/` |
 | `template/` | everything that becomes the generated project |
 | `template/CLAUDE.md.jinja`, `template/.claude/rules/`, `template/openspec/config.yaml.jinja` | the process; `copier update` rewrites them in the project |

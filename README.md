@@ -77,7 +77,8 @@ GIT_CONFIG_COUNT=1 \
 
 Copier asks only new questions.
 It refuses an update without `--trust`,
-though `tasks/setup.sh` runs only on `copier copy`.
+since after the merge it rewrites the OpenSpec skills with `mise run openspec:skills`;
+`tasks/setup.sh` runs only on `copier copy`.
 The path is made absolute because Copier fails on a path with `..`.
 The `GIT_CONFIG_*` variables set git's `status.showUntrackedFiles` to `normal`
 for this run:

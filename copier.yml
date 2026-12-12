@@ -10,6 +10,10 @@ _skip_if_exists:
 _tasks:
     - command: [bash, "{{ _copier_conf.src_path }}/tasks/setup.sh"]
       when: "{{ _copier_operation == 'copy' }}"
+# A migration with no version runs on every update, once, in the project, after the merge;
+# a task with `when: update` would also run in Copier's two scratch renders.
+_migrations:
+    - command: [mise, run, "openspec:skills"]
 
 title:
     type: str
