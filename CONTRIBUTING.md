@@ -13,7 +13,7 @@ the projects it generates have both.
 | `template/docs/domain.md` | the domain's stub, written once; the project keeps it from then on |
 | `tasks/setup.sh` | sets the generated project up after `copier copy` |
 | `.github/` | CI and the release workflow |
-| `.mise/tasks/` | `check-workflow` and `release` |
+| `.mise/tasks/` | `workflow:check` and `release` |
 
 Set up the clone once:
 
@@ -74,7 +74,7 @@ Its one job, `hygiene`, runs once for each answer to the `ui` question:
 Run the same job locally through act, uncommitted changes included:
 
 ```shell
-mise run check-workflow
+mise run workflow:check
 ```
 
 It needs a Docker daemon:
