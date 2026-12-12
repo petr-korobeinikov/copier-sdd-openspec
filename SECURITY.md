@@ -32,7 +32,7 @@ The script runs, in order:
 |---|---|
 | `mise trust`, `mise install` | installs the tools pinned in the project's `mise.lock` |
 | `npx skills add petr-korobeinikov/skills` | installs the `skills` CLI at its latest npm version and the skills at the head of `petr-korobeinikov/skills`; **neither is pinned** |
-| `openspec init --tools claude --scope project` | writes the OpenSpec skills and their links into the project |
+| `mise run openspec:skills` | runs `openspec init --tools claude --scope project` against a throwaway global config, writing every OpenSpec workflow skill and their links into the project |
 | `git init`, `git flow init`, `git flow config sync` | creates the repository, `main` and `develop`, and the branch model from `.gitflow` |
 | `prek install` | writes the `pre-commit` and `commit-msg` hooks |
 
