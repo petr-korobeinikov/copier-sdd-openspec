@@ -1,4 +1,4 @@
-# Generated files
+# Regenerating
 
 `permissions.deny` in `.claude/settings.json`
 keeps the session from editing what is generated:

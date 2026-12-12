@@ -1,4 +1,4 @@
-# Commits and releases
+# Committing and releasing
 
 The `commit-msg` hooks in `prek.toml` hold a message to Conventional Commits,
 a subject of 72 characters at most, and nothing after the subject.

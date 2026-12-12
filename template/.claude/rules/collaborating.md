@@ -1,4 +1,4 @@
-# Sessions
+# Collaborating
 
 - **A session starts at the repository root or at the root of its worktree:**
   `.claude/settings.json` loads only from the directory the session starts in,
@@ -34,7 +34,7 @@
   or say plainly that the change cannot be specified
   until that decision is made.
 - **Memory is not a source:**
-  how a tool behaves is settled as `.claude/rules/tools.md` requires;
+  how a tool behaves is settled as `.claude/rules/tooling.md` requires;
   how a library or a platform behaves is settled
   by its official documentation, cited by link.
   A question of pattern or practice is settled by a practice an authority confirms -

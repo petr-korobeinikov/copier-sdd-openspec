@@ -1,4 +1,4 @@
-# Docs
+# Documenting
 
 `docs/` keeps what outlives one change:
 the terms and actors of the business, in `docs/domain.md`,
