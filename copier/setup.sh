@@ -8,11 +8,11 @@ warn() {
   cat >&2 <<'EOF'
 setup: finish it with:
   mise install
-  mise run skills:openspec:regenerate
   git init
   mise exec -- git flow init --force --preset=classic --defaults
   mise exec -- git flow config sync
   mise exec -- prek install
+setup: after the first commit, `copier update` writes the OpenSpec skills.
 EOF
   exit 0
 }
@@ -35,8 +35,8 @@ install_skills() {
     || echo "setup: skills install failed — see README.md to install them." >&2
 }
 
-write_openspec_skills() {
-  mise run skills:openspec:regenerate || warn "openspec init failed"
+regenerate_openspec_skills() {
+  sh "$(dirname "$0")/regenerate-openspec-skills.sh" || warn "OpenSpec skills regeneration failed"
 }
 
 # `init --force` leaves the committed .gitflow untouched; `config sync` copies it into .git/config.
@@ -53,7 +53,7 @@ install_hooks() {
 require_mise
 install_toolchain
 install_skills
-write_openspec_skills
+regenerate_openspec_skills
 init_git_flow
 install_hooks
 

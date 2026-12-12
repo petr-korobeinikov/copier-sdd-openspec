@@ -12,6 +12,7 @@ the projects it generates have both.
 | `template/CLAUDE.md.jinja`, `template/.claude/rules/`, `template/openspec/config.yaml.jinja` | the process; `copier update` rewrites them in the project |
 | `template/docs/domain.md` | the domain's stub, written once; the project keeps it from then on |
 | `copier/setup.sh` | sets the generated project up after `copier copy` |
+| `copier/regenerate-openspec-skills.sh` | writes every OpenSpec workflow skill, from `copier/setup.sh` and after `copier update` |
 | `.github/` | CI and the release workflow |
 | `.mise/tasks/` | `workflow:check` and `release` |
 

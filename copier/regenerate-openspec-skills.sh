@@ -1,8 +1,6 @@
 #!/bin/sh
-# https://mise.jdx.dev/tasks/file-tasks.html
-#MISE description="""\
-#MISE   Write every OpenSpec workflow skill into the project, \
-#MISE   whatever the machine's global OpenSpec profile"""
+# https://copier.readthedocs.io/en/stable/configuring/#migrations
+# Writes every OpenSpec workflow skill into the project, whatever the machine's global OpenSpec profile.
 set -eu
 
 isolate_config() {
@@ -34,7 +32,7 @@ JSON
 }
 
 init_openspec() {
-  XDG_CONFIG_HOME=$config_home openspec init \
+  mise exec -- env XDG_CONFIG_HOME="$config_home" openspec init \
     --tools claude \
     --scope project \
     --force \
