@@ -33,17 +33,6 @@
   propose it as a decision and ask,
   or say plainly that the change cannot be specified
   until that decision is made.
-- **Memory is not a source:**
-  how a tool behaves is settled as `.claude/rules/tooling.md` requires;
-  how a library or a platform behaves is settled
-  by its official documentation, cited by link.
-  A question of pattern or practice is settled by a practice an authority confirms -
-  the vendor's guide, the maintainers, an expert recognized in the field -
-  cited by link;
-  anyone else's opinion is not evidence.
-  A neighbor project's code is not an authority either:
-  its choice is checked against the same sources before it is reused.
-  Where none of them settles the question, say so and ask.
 - **An agent a session starts — to plan, implement, review or search —
   is bound by `CLAUDE.md`, the rules in `.claude/rules/`
   and `openspec/config.yaml`,

@@ -16,6 +16,12 @@ the projects it generates have both.
 | `.github/` | CI and the release workflow |
 | `.mise/tasks/` | `workflow:check` and `release` |
 
+A rule in `template/.claude/rules/` is named by the gerund of what it holds,
+its heading matching the file (`planning.md`, `# Planning`);
+another form only where no gerund fits.
+A rename moves its entry in `template/.claude/settings.json`'s `deny`
+and every reference to it.
+
 Set up the clone once:
 
 ```shell

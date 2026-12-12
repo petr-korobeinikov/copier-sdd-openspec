@@ -67,6 +67,13 @@ A role the project holds exactly once by design
 is `App` and the role's word (`AppDatabase`).
 A package is named for its subject (`billing/`, `subscription/`).
 
+A name the public has already received -
+on the wire, in stored data, in a released build -
+moves only by a change of its own,
+which keeps the old name working beside the new one
+while an older reader remains,
+and migrates what is stored rather than dropping it.
+
 A type and a value of it are named in the singular, for what one of them is:
 a holder of sizes is a `Size`, and its variant reads `Size.large`,
 never `Sizes.large`.
