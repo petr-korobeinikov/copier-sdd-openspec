@@ -6,12 +6,12 @@ the projects it generates have both.
 
 | Path | Role |
 |---|---|
-| `copier.yml` | the questions, the task that runs `tasks/setup.sh` and the migration that rewrites the OpenSpec skills on update |
+| `copier.yml` | the questions, the task that runs `copier/setup.sh` and the migration that rewrites the OpenSpec skills on update |
 | `versions.yml` | the generated project's tool versions, rendered into `template/` |
 | `template/` | everything that becomes the generated project |
 | `template/CLAUDE.md.jinja`, `template/.claude/rules/`, `template/openspec/config.yaml.jinja` | the process; `copier update` rewrites them in the project |
 | `template/docs/domain.md` | the domain's stub, written once; the project keeps it from then on |
-| `tasks/setup.sh` | sets the generated project up after `copier copy` |
+| `copier/setup.sh` | sets the generated project up after `copier copy` |
 | `.github/` | CI and the release workflow |
 | `.mise/tasks/` | `workflow:check` and `release` |
 
@@ -39,9 +39,9 @@ from the template's clone:
 
 ```shell
 GIT_CONFIG_COUNT=1 \
-    GIT_CONFIG_KEY_0=status.showUntrackedFiles \
-    GIT_CONFIG_VALUE_0=normal \
-    mise exec -- copier update --trust --skip-answered --vcs-ref=HEAD /absolute/path/to/project
+  GIT_CONFIG_KEY_0=status.showUntrackedFiles \
+  GIT_CONFIG_VALUE_0=normal \
+  mise exec -- copier update --trust --skip-answered --vcs-ref=HEAD /absolute/path/to/project
 ```
 
 ## Bump a Tool
@@ -60,7 +60,7 @@ never edit them by hand:
 
 Zensical's Python, `zensical_python_version`, is bumped by the same steps.
 
-## CI
+## Run CI
 
 `.github/workflows/ci.yml` runs on every push to `main`, on every pull request,
 and from `release.yml` on every release tag.
@@ -68,7 +68,7 @@ Its one job, `hygiene`, runs once for each answer to the `ui` question:
 
 1. generates a project from the commit under test
    with `.github/actions/generate`,
-   and fails if `tasks/setup.sh` skips the setup;
+   and fails if `copier/setup.sh` skips the setup;
 2. runs `prek run --all-files` in the project.
 
 Run the same job locally through act, uncommitted changes included:
@@ -80,7 +80,7 @@ mise run workflow:check
 It needs a Docker daemon:
 colima's socket by default, or whatever `DOCKER_HOST` points at.
 
-## Release
+## Cut a Release
 
 A release is a signed tag on `main`, named `vYYYY.M.MICRO`:
 the year, the month without a leading zero,
@@ -110,7 +110,7 @@ once a Release is published, its tag cannot move,
 cannot be deleted while the Release exists,
 and its name can never be reused.
 
-## Commits
+## Write a Commit
 
 A commit message is a
 [Conventional Commit](https://www.conventionalcommits.org/),

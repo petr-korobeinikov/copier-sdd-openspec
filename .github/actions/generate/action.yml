@@ -27,16 +27,16 @@ runs:
         GIT_CONFIG_VALUE_1: ci@example.invalid
       run: |
         mise exec -- copier copy --vcs-ref=HEAD --defaults --quiet --trust \
-            --data 'title=Template CI' \
-            --data 'description=Proves the copier-sdd-openspec template in CI' \
-            --data "ui=$UI" \
-            . ../project > ../copy.log 2>&1 || {
-            cat ../copy.log
-            exit 1
+          --data 'title=Template CI' \
+          --data 'description=Proves the copier-sdd-openspec template in CI' \
+          --data "ui=$UI" \
+          . ../project > ../copy.log 2>&1 || {
+          cat ../copy.log
+          exit 1
         }
         cat ../copy.log
         if grep -F 'automatic setup skipped' ../copy.log > /dev/null; then
-            exit 1
+          exit 1
         fi
         cd ../project
         git add -A

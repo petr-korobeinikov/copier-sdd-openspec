@@ -1,34 +1,34 @@
 node_version:
-    type: str
-    default: "26.13.1"
-    when: false
+  type: str
+  default: "26.13.1"
+  when: false
 
 git_flow_next_version:
-    type: str
-    default: "2.1.0"
-    when: false
+  type: str
+  default: "2.1.0"
+  when: false
 
 prek_version:
-    type: str
-    default: "0.5.12"
-    when: false
+  type: str
+  default: "0.5.12"
+  when: false
 
 openspec_version:
-    type: str
-    default: "2.3.0"
-    when: false
+  type: str
+  default: "2.3.0"
+  when: false
 
 uv_version:
-    type: str
-    default: "0.13.10"
-    when: false
+  type: str
+  default: "0.13.10"
+  when: false
 
 zensical_version:
-    type: str
-    default: "0.1.6"
-    when: false
+  type: str
+  default: "0.1.6"
+  when: false
 
 zensical_python_version:
-    type: str
-    default: "3.15.2"
-    when: false
+  type: str
+  default: "3.15.2"
+  when: false

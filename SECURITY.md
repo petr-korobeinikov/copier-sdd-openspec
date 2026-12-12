@@ -25,15 +25,15 @@ so fixes are best-effort.
 
 The template uses a task and a migration, features Copier calls unsafe,
 so `copier copy` and `copier update` need `--trust`.
-The migration runs `mise run openspec:skills` once, in the project, after each `copier update`.
-The task runs `tasks/setup.sh` once, in the new project, on `copier copy` only.
+The migration runs `mise run skills:openspec:regenerate` once, in the project, after each `copier update`.
+The task runs `copier/setup.sh` once, in the new project, on `copier copy` only.
 The script runs, in order:
 
 | Step | What it does |
 |---|---|
 | `mise trust`, `mise install` | installs the tools pinned in the project's `mise.lock` |
 | `npx skills add petr-korobeinikov/skills` | installs the `skills` CLI at its latest npm version and the skills at the head of `petr-korobeinikov/skills`; **neither is pinned** |
-| `mise run openspec:skills` | runs `openspec init --tools claude --scope project` against a throwaway global config, writing every OpenSpec workflow skill and their links into the project |
+| `mise run skills:openspec:regenerate` | runs `openspec init --tools claude --scope project` against a throwaway global config, writing every OpenSpec workflow skill and their links into the project |
 | `git init`, `git flow init`, `git flow config sync` | creates the repository, `main` and `develop`, and the branch model from `.gitflow` |
 | `prek install` | writes the `pre-commit` and `commit-msg` hooks |
 

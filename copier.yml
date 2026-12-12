@@ -5,30 +5,30 @@
 _min_copier_version: "9.19.1"
 _subdirectory: template
 _skip_if_exists:
-    - docs/domain.md
-    - docs/index.md
+  - docs/domain.md
+  - docs/index.md
 _tasks:
-    - command: [bash, "{{ _copier_conf.src_path }}/tasks/setup.sh"]
-      when: "{{ _copier_operation == 'copy' }}"
+  - command: [sh, "{{ _copier_conf.src_path }}/copier/setup.sh"]
+    when: "{{ _copier_operation == 'copy' }}"
 # A migration with no version runs on every update, once, in the project, after the merge;
 # a task with `when: update` would also run in Copier's two scratch renders.
 _migrations:
-    - command: [mise, run, "openspec:skills"]
+  - command: [mise, run, "skills:openspec:regenerate"]
 
 title:
-    type: str
-    help: Title
+  type: str
+  help: Title
 
 description:
-    type: str
-    help: Description
+  type: str
+  help: Description
 
 ui:
-    type: bool
-    default: true
-    help: Has a user interface (no for a server with only an API)
+  type: bool
+  default: true
+  help: Has a user interface (no for a server with only an API)
 
 docs_language:
-    type: str
-    default: en
-    help: Language of the docs/ pages, as a Zensical theme.language code
+  type: str
+  default: en
+  help: Language of the docs/ pages, as a Zensical theme.language code

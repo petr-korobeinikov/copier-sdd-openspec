@@ -1,14 +1,14 @@
-#!/usr/bin/env bash
+#!/bin/sh
 # https://copier.readthedocs.io/en/stable/configuring/#tasks
 # Best-effort: an environment that cannot finish the setup gets a warning, not a failed generation.
 set -u
 
 warn() {
-  echo "post-gen: $1 — automatic setup skipped." >&2
+  echo "setup: $1 — automatic setup skipped." >&2
   cat >&2 <<'EOF'
-post-gen: finish it with:
+setup: finish it with:
   mise install
-  mise run openspec:skills
+  mise run skills:openspec:regenerate
   git init
   mise exec -- git flow init --force --preset=classic --defaults
   mise exec -- git flow config sync
@@ -32,11 +32,11 @@ install_skills() {
     --copy \
     --agent claude-code \
     -y \
-    || echo "post-gen: skills install failed — see README.md to install them." >&2
+    || echo "setup: skills install failed — see README.md to install them." >&2
 }
 
 write_openspec_skills() {
-  mise run openspec:skills || warn "openspec init failed"
+  mise run skills:openspec:regenerate || warn "openspec init failed"
 }
 
 # `init --force` leaves the committed .gitflow untouched; `config sync` copies it into .git/config.
@@ -57,4 +57,4 @@ write_openspec_skills
 init_git_flow
 install_hooks
 
-echo "post-gen: OpenSpec (Claude-only, every workflow) + git-flow-next + prek initialized."
+echo "setup: OpenSpec (Claude-only, every workflow) + git-flow-next + prek initialized."

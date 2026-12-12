@@ -9,12 +9,12 @@ for a spec-driven-development project
 on [OpenSpec](https://github.com/Fission-AI/OpenSpec),
 driven through Claude Code.
 
-## What You Get
+## Features
 
 | Part | In the generated project |
 |---|---|
 | OpenSpec | the CLI and Claude Code's `openspec` and `openspec-*` skills; no other AI tool |
-| Rules | `.claude/rules/` for sessions, planning, implementation and commits; `openspec/config.yaml` for the artifacts; `docs/domain.md` for the domain, which `CLAUDE.md` imports |
+| Rules | `.claude/rules/` for collaborating, planning, implementing, committing and more; `openspec/config.yaml` for the artifacts; `docs/domain.md` for the domain, which `CLAUDE.md` imports |
 | Toolchain | Node, the OpenSpec CLI, git-flow-next and prek, pinned by [mise](https://mise.jdx.dev) in `mise.toml` and `mise.lock` |
 | Branches | git-flow, classic model: `main` and `develop`; feature and bugfix branches squash onto `develop` |
 | Hooks | [prek](https://prek.j178.dev/): file hygiene, OpenSpec validation, a commit subject of 72 characters at most, Conventional Commits, a message of the subject alone |
@@ -44,7 +44,7 @@ mise exec -- copier copy --trust gh:petr-korobeinikov/copier-sdd-openspec ../my-
 
 Copier asks for the project's title and description
 and whether it has a user interface,
-then runs `tasks/setup.sh` in the new project.
+then runs `copier/setup.sh` in the new project.
 The script installs the toolchain, runs `openspec init`,
 sets up git-flow and installs the hooks.
 `--trust` is what lets Copier run it;
@@ -70,15 +70,15 @@ Then, in the template's clone:
 git pull
 mise install
 GIT_CONFIG_COUNT=1 \
-    GIT_CONFIG_KEY_0=status.showUntrackedFiles \
-    GIT_CONFIG_VALUE_0=normal \
-    mise exec -- copier update --trust --skip-answered "$(cd ../my-project && pwd -P)"
+  GIT_CONFIG_KEY_0=status.showUntrackedFiles \
+  GIT_CONFIG_VALUE_0=normal \
+  mise exec -- copier update --trust --skip-answered "$(cd ../my-project && pwd -P)"
 ```
 
 Copier asks only new questions.
 It refuses an update without `--trust`,
-since after the merge it rewrites the OpenSpec skills with `mise run openspec:skills`;
-`tasks/setup.sh` runs only on `copier copy`.
+since after the merge it rewrites the OpenSpec skills with `mise run skills:openspec:regenerate`;
+`copier/setup.sh` runs only on `copier copy`.
 The path is made absolute because Copier fails on a path with `..`.
 The `GIT_CONFIG_*` variables set git's `status.showUntrackedFiles` to `normal`
 for this run:
