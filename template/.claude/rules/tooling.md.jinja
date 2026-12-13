@@ -11,7 +11,7 @@
 
   | Tool | Documentation |
   | --- | --- |
-  | OpenSpec | <https://github.com/Fission-AI/OpenSpec/tree/v{{ openspec_version }}/docs> |
+  | OpenSpec | <https://github.com/Fission-AI/OpenSpec/tree/v{{ openspec_version }}/docs-lab> |
   | git-flow-next | <https://github.com/gittower/git-flow-next/tree/v{{ git_flow_next_version }}/docs> |
   | prek | <https://github.com/j178/prek/tree/v{{ prek_version }}/docs> |
   | mise | <https://mise.jdx.dev/> |
@@ -22,10 +22,8 @@
   mise and Copier are not pinned by the project,
   and Zensical publishes no docs per version,
   so theirs are the current docs.
-  OpenSpec's docs name a workflow by its id, such as `propose` or `apply`;
-  here it runs as the `openspec-*` skill
-  [Supported Tools](https://github.com/Fission-AI/OpenSpec/blob/v{{ openspec_version }}/docs/supported-tools.md#generated-skill-names)
-  maps it to.
+  OpenSpec's `docs/` is legacy and out of date in places:
+  only `docs-lab/`, the source of openspec.dev/docs, is its documentation.
 
 - **The toolchain is pinned in `mise.toml` with every version in full,
   and `mise.lock` is written only by mise:**
