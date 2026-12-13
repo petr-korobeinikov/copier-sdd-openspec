@@ -90,7 +90,8 @@ A call into a library names an argument whose meaning the call does not show,
 such as a literal (`take(n = 8)`, `joinToString(separator = "\n")`),
 and leaves a self-evident argument positional (`listOf(first, second)`).
 
-The design follows SOLID,
+The design follows
+[SOLID](http://butunclebob.com/ArticleS.UncleBob.PrinciplesOfOod),
 and two of its letters do the daily work.
 A type does one job, as above.
 A dependency points at an abstraction rather than at whatever fulfills it:
@@ -101,6 +102,18 @@ a second consumer that needs half of it is asking for a second interface.
 A repository is the exception:
 each kind of data has one,
 and every consumer of that data takes it whole.
+
+The structure follows
+[Clean Architecture](https://blog.cleancoder.com/uncle-bob/2012/08/13/the-clean-architecture.html)
+and the
+[Hexagonal Architecture](https://alistair.cockburn.us/hexagonal-architecture/)
+it builds on:
+the core reaches the world through ports,
+and adapters fulfill them.
+Each language expresses this in its own terms -
+an interface in one, a header and a table of functions in another.
+Where there is no logic to separate from its delivery,
+as in a static page, none of this applies.
 
 Code is read one screen at a time.
 A function that does not fit on one, or a type that needs more than two,
