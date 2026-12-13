@@ -20,6 +20,25 @@ features = [
   "content.tooltips",
 ]
 
+# https://zensical.org/docs/setup/colors/#automatic-light-dark-mode
+# First, so a first visit follows the system's scheme.
+[[project.theme.palette]]
+media = "(prefers-color-scheme)"
+toggle.icon = "lucide/sun-moon"
+toggle.name = "Switch to light mode"
+
+[[project.theme.palette]]
+media = "(prefers-color-scheme: light)"
+scheme = "default"
+toggle.icon = "lucide/sun"
+toggle.name = "Switch to dark mode"
+
+[[project.theme.palette]]
+media = "(prefers-color-scheme: dark)"
+scheme = "slate"
+toggle.icon = "lucide/moon"
+toggle.name = "Switch to system preference"
+
 # This table replaces Zensical's default set: it is that set
 # without math, mermaid and emoji, which load from another host.
 [project.markdown_extensions]
