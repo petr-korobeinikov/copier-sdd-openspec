@@ -64,7 +64,7 @@ rules:
     - "A spec over its budget first sheds what is implementation - {% if ui %}geometry, components, {% endif %}an API. Only what still will not fit is split along behavior, into its own spec, or its own change when it carries tasks of its own{% if ui %}, never a spec per window size or per screen{% endif %}."
     - "Every requirement must be verifiable as written; if the check cannot be named, the requirement is not specific enough yet."
     - "Each error or edge case a requirement has - an empty input, an expired credential, a repeated request - gets a scenario of its own; a happy path alone is not a spec."
-    - "A requirement names a value by its key, never the value itself: the value lives in its source, and a scenario checks against that source by name.{% if ui %} For the look the source is the design system - a token, a board or a string key: sizes, colors, durations and texts live in the design system, the strings files and design.md.{% endif %} A scenario names its test data by what it is - a name too long for one line, a cart of four items - never by its values, which live in the fixtures."
+    - "A requirement names a value by its key, never the value itself: the value lives in its source, and a scenario checks against that source by name.{% if ui %} For the look the source is the design system - a token, a board or a string key: sizes, colors, durations and texts live in the design system, the strings files and design.md.{% endif %} A scenario names its test data by what it is - {% if ui %}a name too long for one line, {% endif %}a cart of four items - never by its values, which live in the fixtures."
     - "Likewise a requirement names a contract's operation or schema type - in `schema.graphqls`, an OpenAPI document or a protobuf file - and never retells its fields, their types, its response codes or bodies; a scenario checks a response by the operation's name and the behavior it observes."
     - "A number enters a spec only where it is the behavior itself - a threshold, a limit, a count - and the plan cites the source that settles it.{% if ui %} A scenario's THEN states what is observed as an invariant or a relation - inside the safe area, overlapping nothing, a touch target no smaller than its minimum-size token, an order, a count, a state - never a coordinate, a window size in dp or a drawing path.{% endif %}"
     - "A requirement a change in flight also changes is MODIFIED from that change's text, carried whole."
@@ -96,8 +96,8 @@ operations:
     guidance:
 {%- if ui %}
       - "A UI component that only renders the state it is handed is not held to red-green-refactor; one that needs a test of its own holds logic that belongs in the core."
-{%- endif %}
       - "Needing a simulator or a device to check core behavior is a signal the logic sits in the wrong layer."
+{%- endif %}
       - "Under a finished task, write only what the diff cannot show: numbers measured, deviations from the plan, decisions surfaced and who made them."
   archive:
     guidance:

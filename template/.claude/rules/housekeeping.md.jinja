@@ -23,7 +23,7 @@ whose diff costs more than the form gives.
 
 A housekeeping pass opens with an audit split by dimension -
 names, the statements comments and the README make,
-structure and build, the look's elements, components and data, tests -
+structure and build, {% if ui %}the look's elements, components and data, {% endif %}tests -
 in which each auditor only reads,
 citing every finding by file and line with its count and the rule it breaks.
 The reports stay beside the repository, outside version control,
@@ -38,8 +38,12 @@ first what ships or misleads -
 the release build's content, a test that passes without proving anything,
 a statement that is false -
 then names, then structure and build, then reuse,
+{% if ui -%}
 then the coverage still missing,
 and last whatever moves a pixel.
+{% else -%}
+and last the coverage still missing.
+{% endif -%}
 Each builds on the tree its predecessors leave,
 so each is planned only once the one before it has been applied,
 and counts its tables on that tree.
