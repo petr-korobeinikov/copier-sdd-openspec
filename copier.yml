@@ -32,3 +32,8 @@ docs_language:
   type: str
   default: en
   help: Language of the docs/ pages, as a Zensical theme.language code
+
+github:
+  type: bool
+  default: true
+  help: Hosted on GitHub (no to leave out its CI workflow)

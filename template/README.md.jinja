@@ -47,8 +47,8 @@ and `mise tasks ls` lists the rest.
 
 The checks before a commit are set in `prek.toml`
 and run by
-[prek {{ prek_version }}](https://github.com/j178/prek/tree/v{{ prek_version }}/docs);
-`.github/workflows/ci.yml` runs them again on every push and pull request.
+[prek {{ prek_version }}](https://github.com/j178/prek/tree/v{{ prek_version }}/docs){% if github %};
+`.github/workflows/ci.yml` runs them again on every push and pull request.{% else %}.{% endif %}
 
 ```shell
 mise exec -- prek install

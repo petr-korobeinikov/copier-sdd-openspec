@@ -71,7 +71,9 @@ Zensical's Python, `zensical_python_version`, is bumped by the same steps.
 
 `.github/workflows/ci.yml` runs on every push to `main`, on every pull request,
 and from `release.yml` on every release tag.
-Its one job, `hygiene`, runs once for each answer to the `ui` question:
+Its one job, `hygiene`, runs twice:
+once answering yes to both `ui` and `github`, once answering no to both.
+Each run:
 
 1. generates a project from the commit under test
    with `.github/actions/generate`,

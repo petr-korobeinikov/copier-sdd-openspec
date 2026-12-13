@@ -22,7 +22,9 @@ jobs:
     runs-on: ubuntu-24.04
     strategy:
       matrix:
-        ui: [true, false]
+        include:
+          - { ui: true, github: true }
+          - { ui: false, github: false }
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -30,6 +32,7 @@ jobs:
       - uses: ./.github/actions/generate
         with:
           ui: ${{ matrix.ui }}
+          github: ${{ matrix.github }}
       - uses: jdx/mise-action@f5be966e4a917d54244728e6a5fdcd1d93a35e6c # v5.2.6
         with:
           version: 2026.11.2

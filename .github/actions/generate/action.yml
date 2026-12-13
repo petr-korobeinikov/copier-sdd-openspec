@@ -6,6 +6,9 @@ inputs:
   ui:
     description: The answer to the template's ui question
     default: "true"
+  github:
+    description: The answer to the template's github question
+    default: "true"
 
 runs:
   using: composite
@@ -20,6 +23,7 @@ runs:
     - shell: sh
       env:
         UI: ${{ inputs.ui }}
+        GITHUB: ${{ inputs.github }}
         GIT_CONFIG_COUNT: "2"
         GIT_CONFIG_KEY_0: user.name
         GIT_CONFIG_VALUE_0: ci
@@ -30,6 +34,7 @@ runs:
           --data 'title=Template CI' \
           --data 'description=Proves the copier-sdd-openspec template in CI' \
           --data "ui=$UI" \
+          --data "github=$GITHUB" \
           . ../project > ../copy.log 2>&1 || {
           cat ../copy.log
           exit 1
