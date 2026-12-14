@@ -38,6 +38,13 @@ context: |
   ## Domain
 
   The domain is in `docs/domain.md`.
+{%- if docs_language != 'en' %} It gives each term its English name beside its
+  own, and an artifact uses the English name.{% endif %}
+
+  ## Language
+
+  Every artifact is in American English, its spelling and its words
+  (`behavior`, `canceled`, `catalog`), whatever the language of `docs/`.
 
 rules:
   proposal:
