@@ -14,7 +14,7 @@ node = "{{ node_version }}"
 "pypi:zensical" = { version = "{{ zensical_version }}", python = "{{ zensical_python_version }}" }
 
 [env]
-OPENSPEC_TELEMETRY = "0"
+DO_NOT_TRACK = "1"               # OpenSpec and skills send no telemetry
 PYTHONPATH = false               # would shadow a tool's own packages
 PYTHONHOME = false               # would redirect or break the interpreter
 PIP_REQUIRE_VIRTUALENV = "true"  # pip refuses to install outside a venv
