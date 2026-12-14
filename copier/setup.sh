@@ -18,6 +18,11 @@ EOF
   exit 0
 }
 
+skip() {
+  echo "setup: $1 — git flow and hooks skipped." >&2
+  exit 0
+}
+
 require_mise() {
   command -v mise >/dev/null 2>&1 || warn "mise not found on PATH"
 }
@@ -42,7 +47,11 @@ regenerate_openspec_skills() {
 
 # `init --force` leaves the committed .gitflow untouched; `config sync` copies it into .git/config.
 init_git_flow() {
-  git rev-parse --is-inside-work-tree >/dev/null 2>&1 || git init -q || warn "git init failed"
+  if git rev-parse --is-inside-work-tree >/dev/null 2>&1; then
+    [ -z "$(git rev-parse --show-prefix)" ] || skip "the project sits inside another repository"
+  else
+    git init -q || warn "git init failed"
+  fi
   mise exec -- git flow init --force --preset=classic --defaults || warn "git flow init failed"
   mise exec -- git flow config sync || warn "git flow config sync failed"
 }
