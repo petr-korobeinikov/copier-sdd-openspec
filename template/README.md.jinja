@@ -5,7 +5,7 @@
 Spec-driven development on [OpenSpec](https://github.com/Fission-AI/OpenSpec),
 driven from Claude Code via the `openspec` and `openspec-*` skills —
 no other AI-tool integration.
-The toolchain — OpenSpec, git-flow-next, prek —
+The toolchain — OpenSpec, git-flow-next, prek, skills —
 is pinned by [mise](https://mise.jdx.dev) in `mise.toml`.
 
 ## Get Started
@@ -18,15 +18,17 @@ mise trust
 mise install
 mise exec -- git flow config sync
 mise exec -- prek install
-mise exec -- npx skills add petr-korobeinikov/skills --skill '*' --copy --agent claude-code -y
+mise exec -- skills install --agent claude-code --frozen-lockfile
 ```
 
 `git flow config sync` copies the branch model
 from `.gitflow` into `.git/config`,
 which a clone does not carry.
-The last line installs the agent skills into `.claude/skills/`,
-which are not committed;
-re-run it to update them.
+The last line restores the agent skills into `.agents/skills/`
+at the commits `skills-lock.json` pins
+and links them into `.claude/skills/`, for Claude Code alone;
+neither copy is committed.
+`mise exec -- skills update` moves them and the lock to the latest.
 
 ## Workflow
 
