@@ -86,6 +86,11 @@ with `all`, each ignored file of the project becomes an argument
 of Copier's call to git,
 and build output alone overflows the system's argument limit.
 
+When a file the project changed conflicts with the template,
+Copier leaves conflict markers in it and the update stops before rewriting the skills.
+Resolve the conflicts, commit, and run the same `copier update` again:
+it rewrites the skills this time.
+
 The template owns `CLAUDE.md`, its rules in `.claude/rules/` and `openspec/config.yaml`:
 an update rewrites them, so a project keeps its own rules in `.claude/rules/project-*.md`.
 A project that edited `CLAUDE.md` before the rules moved out of it
