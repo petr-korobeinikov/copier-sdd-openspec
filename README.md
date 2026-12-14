@@ -15,10 +15,12 @@ driven through Claude Code.
 |---|---|
 | OpenSpec | the CLI and Claude Code's `openspec` and `openspec-*` skills; no other AI tool |
 | Rules | `.claude/rules/` for how a session works; `openspec/config.yaml` for the artifacts; `docs/domain.md` for the domain, which `CLAUDE.md` imports |
-| Toolchain | Node, the OpenSpec CLI, git-flow-next and prek, pinned by [mise](https://mise.jdx.dev) in `mise.toml` and `mise.lock` |
+| Toolchain | Node, uv, the OpenSpec CLI, the skills CLI, git-flow-next, prek and Zensical, pinned by [mise](https://mise.jdx.dev) in `mise.toml` and `mise.lock` |
 | Branches | git-flow, classic model: `main` and `develop`; feature and bugfix branches squash onto `develop` |
-| Hooks | [prek](https://prek.j178.dev/): file hygiene, OpenSpec validation, a commit subject of 72 characters at most, Conventional Commits, a message of the subject alone |
-| Agent skills | [petr-korobeinikov/skills](https://github.com/petr-korobeinikov/skills), installed into `.claude/skills/` and not committed |
+| Hooks | [prek](https://prek.j178.dev/): file hygiene, OpenSpec validation, a strict build of the docs site, a commit subject of 72 characters at most, Conventional Commits, a message of the subject alone |
+| Agent skills | [petr-korobeinikov/skills](https://github.com/petr-korobeinikov/skills), pinned in `skills-lock.json`, kept in `.agents/skills/`, linked into `.claude/skills/` and not committed |
+| Docs | a [Zensical](https://zensical.org/) site built from `docs/`, served by `mise run docs:serve` |
+| CI | `.github/workflows/ci.yml`, which runs the hooks on a push to `develop` or `main` and on every pull request; only for a project hosted on GitHub |
 
 ## Requirements
 
@@ -42,8 +44,10 @@ Generate the project:
 mise exec -- copier copy --trust gh:petr-korobeinikov/copier-sdd-openspec ../my-project
 ```
 
-Copier asks for the project's title and description
-and whether it has a user interface,
+Copier asks for the project's title and description,
+whether it has a user interface,
+the language of its `docs/` pages
+and whether it is hosted on GitHub,
 then runs `copier/setup.sh` in the new project.
 The script installs the toolchain, runs `openspec init`,
 sets up git-flow and installs the hooks.
