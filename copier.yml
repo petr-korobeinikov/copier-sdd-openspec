@@ -16,6 +16,9 @@ _tasks:
 _migrations:
   - command: [sh, "{{ _copier_conf.src_path }}/copier/regenerate-openspec-skills.sh"]
   - command: [sh, "{{ _copier_conf.src_path }}/copier/resync.sh"]
+  # Relinks skills that `skills add --copy` installed.
+  - version: v2026.12.2
+    command: [mise, exec, --, skills, add, petr-korobeinikov/skills, --skill, "*", --symlink, --agent, claude-code, -y]
 
 title:
   type: str
