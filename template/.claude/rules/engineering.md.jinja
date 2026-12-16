@@ -18,9 +18,9 @@ and where the language names arguments,
 the call names both (`assertEquals(expected = 3, actual = cart.size)`).
 
 {% if ui -%}
-A test checks behavior, never rendering:
-no assertion holds a coordinate, a size or a color,
-and where a value is a token,
+An assertion holds behavior, never a rendered value -
+a coordinate, a size or a color;
+where a value is a token,
 the test reads the token rather than repeating its number.
 A layout is held by the invariants its scenarios state -
 inside the safe area, overlapping nothing,
