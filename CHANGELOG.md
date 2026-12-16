@@ -1,5 +1,16 @@
 # Changelog
 
+## 2026.12.3 — 2026-12-16
+
+### 🐛 Bug Fixes
+
+- Let snapshot tests check rendering (`24dc007`)
+
+### 🚜 Refactor
+
+- Drop the rules that retell openspec (`dcda832`)
+- State each workflow rule once (`ace719e`)
+
 ## 2026.12.2 — 2026-12-14
 
 ### 🚀 Features
