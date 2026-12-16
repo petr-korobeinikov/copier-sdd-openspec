@@ -97,9 +97,9 @@ Resolve the conflicts, commit, and run the same `copier update` again:
 it rewrites the skills this time.
 
 The template owns `CLAUDE.md`, its rules in `.claude/rules/` and `openspec/config.yaml`:
-an update rewrites them, so a project keeps its own rules in `.claude/rules/project-*.md`.
+an update rewrites them, so a project keeps its own rules in `.claude/rules/project/`.
 A project that edited `CLAUDE.md` before the rules moved out of it
-gets one conflict there and moves its lines to such a file.
+gets one conflict there and moves its lines into that folder.
 
 A project generated without a user interface gets one
 by adding `--data ui=true` to the command.
