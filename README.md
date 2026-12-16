@@ -18,7 +18,7 @@ driven through Claude Code.
 | Toolchain | Node, uv, the OpenSpec CLI, the skills CLI, git-flow-next, prek and Zensical, pinned by [mise](https://mise.jdx.dev) in `mise.toml` and `mise.lock` |
 | Branches | git-flow, classic model: `main` and `develop`; feature and bugfix branches squash onto `develop` |
 | Hooks | [prek](https://prek.j178.dev/): file hygiene, OpenSpec validation, a strict build of the docs site, a commit subject of 72 characters at most, Conventional Commits, a message of the subject alone |
-| Agent skills | [petr-korobeinikov/skills](https://github.com/petr-korobeinikov/skills), pinned in `skills-lock.json`, kept in `.agents/skills/`, linked into `.claude/skills/` and not committed |
+| Agent skills | `dependency-audit`, `dockerfile`, `git-flow-next`, `kanzo`, `mise`, `sembr`, `vcs-commit-msg` and `vcs-identity-check` from [petr-korobeinikov/skills](https://github.com/petr-korobeinikov/skills), pinned in `skills-lock.json`, kept in `.agents/skills/`, linked into `.claude/skills/` and not committed |
 | Docs | a [Zensical](https://zensical.org/) site built from `docs/`, served by `mise run docs:serve` |
 | CI | `.github/workflows/ci.yml`, which runs the hooks on a push to `develop` or `main` and on every pull request; only for a project hosted on GitHub |
 
@@ -49,7 +49,7 @@ whether it has a user interface,
 the language of its `docs/` pages
 and whether it is hosted on GitHub,
 then runs `copier/setup.sh` in the new project.
-The script installs the toolchain, runs `openspec init`,
+The script installs the toolchain and the agent skills, runs `openspec init`,
 sets up git-flow and installs the hooks.
 `--trust` is what lets Copier run it;
 [SECURITY.md](SECURITY.md#what-generating-runs) lists every command it runs.
@@ -81,8 +81,9 @@ GIT_CONFIG_COUNT=1 \
 
 Copier asks only new questions.
 It refuses an update without `--trust`,
-since after the merge it rewrites the OpenSpec skills with `copier/regenerate-openspec-skills.sh`
-and reinstalls the toolchain, git flow's config and the hooks with `copier/resync.sh`;
+since after the merge it rewrites the OpenSpec skills with `copier/regenerate-openspec-skills.sh`,
+reinstalls the toolchain, git flow's config and the hooks with `copier/resync.sh`
+and brings the agent skills in line with `skills-lock.json` with `mise run skills:install`;
 `copier/setup.sh` runs only on `copier copy`.
 The path is made absolute because Copier fails on a path with `..`.
 The `GIT_CONFIG_*` variables set git's `status.showUntrackedFiles` to `normal`
@@ -100,6 +101,10 @@ The template owns `CLAUDE.md`, its rules in `.claude/rules/` and `openspec/confi
 an update rewrites them, so a project keeps its own rules in `.claude/rules/project/`.
 A project that edited `CLAUDE.md` before the rules moved out of it
 gets one conflict there and moves its lines into that folder.
+
+The update that crosses `v2026.12.4` leaves of petr-korobeinikov/skills
+only the skills the template's `skills-lock.json` names;
+those from other sources stay.
 
 A project generated without a user interface gets one
 by adding `--data ui=true` to the command.

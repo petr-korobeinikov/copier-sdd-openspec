@@ -9,6 +9,7 @@ warn() {
   cat >&2 <<'EOF'
 setup: finish it with:
   mise install
+  mise run skills:install
   git init
   mise exec -- git flow init --force --preset=classic --defaults
   mise exec -- git flow config sync
@@ -33,12 +34,8 @@ install_toolchain() {
 }
 
 install_skills() {
-  mise exec -- skills add petr-korobeinikov/skills \
-    --skill '*' \
-    --symlink \
-    --agent claude-code \
-    -y \
-    || echo "setup: skills install failed — see README.md to install them." >&2
+  mise run skills:install \
+    || echo "setup: skills install failed — run \`mise run skills:install\` to retry." >&2
 }
 
 regenerate_openspec_skills() {
