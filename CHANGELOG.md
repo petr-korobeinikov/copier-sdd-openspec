@@ -1,5 +1,26 @@
 # Changelog
 
+## 2026.12.4 — 2026-12-18
+
+### 🚀 Features
+
+- Move project rules into a folder (`49d2786`)
+- Pin the agent skills in a lockfile (`4de8b55`)
+- Rate a change by its decisions, not its size (`efd0a19`)
+- Let the rules win over memory (`38df0a4`)
+- Install the tools from their lock alone (`877e227`)
+- Merge the template's skills into the project's lock (`d3e1bf4`)
+- Follow the skills into their category folders (`eced735`)
+
+### 🚜 Refactor
+
+- Name the agent skills install in setup (`98cf78b`)
+- Name the update script by what it reinstalls (`bfce368`)
+
+### 📚 Documentation
+
+- Lay out the generated readme by topic (`f38ffbc`)
+
 ## 2026.12.3 — 2026-12-16
 
 ### 🐛 Bug Fixes
