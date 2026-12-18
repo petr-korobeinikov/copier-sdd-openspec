@@ -82,7 +82,7 @@ GIT_CONFIG_COUNT=1 \
 Copier asks only new questions.
 It refuses an update without `--trust`,
 since after the merge it rewrites the OpenSpec skills with `copier/regenerate-openspec-skills.sh`,
-reinstalls the toolchain, git flow's config and the hooks with `copier/resync.sh`
+reinstalls the toolchain, git flow's config and the hooks with `copier/reinstall-tooling.sh`
 and brings the agent skills in line with the template's with `mise run skills:install`;
 `copier/setup.sh` runs only on `copier copy`.
 The path is made absolute because Copier fails on a path with `..`.
