@@ -65,7 +65,9 @@ never edit them by hand:
 
 1. Change the version in `versions.yml`.
 2. Generate a project as in [Check a Change](#check-a-change).
-3. In the project, run `mise trust` and `mise lock`.
+3. In the project, run `mise trust`,
+   `mise install python@<version>` if Zensical's Python moves,
+   then `mise lock` and `mise install`.
 4. Copy the project's `mise.lock` and `.mise/locks/` back into `template/`.
 
 Zensical's Python, `zensical_python_version`, is bumped by the same steps.
