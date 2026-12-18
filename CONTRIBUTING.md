@@ -10,7 +10,7 @@ the projects it generates have both.
 | `versions.yml` | the generated project's tool versions, rendered into `template/` |
 | `template/` | everything that becomes the generated project |
 | `template/CLAUDE.md`, `template/.claude/rules/`, `template/openspec/config.yaml.jinja` | the process; `copier update` rewrites them in the project |
-| `template/skills-lock.json` | the agent skills every project gets, each at its commit and hash |
+| `template/.agents/template-skills-lock.json` | the agent skills every project gets, each at its commit and hash; `copier update` rewrites it, and `mise run skills:install` merges it into the project's `skills-lock.json` |
 | `template/docs/domain.md` | the domain's stub, written once; the project keeps it from then on |
 | `copier/setup.sh` | sets the generated project up after `copier copy` |
 | `copier/set-skills-aside.mjs`, `copier/bring-skills-back.sh` | on the update that crosses `v2026.12.4`, remove the skills the template no longer names and keep the project's own in the lock |
@@ -74,7 +74,7 @@ Zensical's Python, `zensical_python_version`, is bumped by the same steps.
 
 ## Change the Skills
 
-`template/skills-lock.json` is written by the skills CLI, never by hand:
+`template/.agents/template-skills-lock.json` is written by the skills CLI, never by hand:
 
 1. Generate a project as in [Check a Change](#check-a-change).
 2. In the project, run what the change needs:
@@ -82,12 +82,18 @@ Zensical's Python, `zensical_python_version`, is bumped by the same steps.
    ```shell
    mise exec -- skills update -p -y
    mise exec -- skills add petr-korobeinikov/skills --skill <name> --symlink --agent claude-code -y
-   mise exec -- skills remove <name> --agent claude-code -y
+   mise exec -- skills remove <name> -y
    ```
 
-3. Copy the project's `skills-lock.json` back into `template/`.
+   `--agent` stays off `skills remove`:
+   with it, the CLI keeps the skill and its lock entry
+   for any other agent found on the machine that reads `.agents/skills/`.
+3. Copy the project's `skills-lock.json` to `template/.agents/template-skills-lock.json`.
 
-A skill removed from the lock leaves each project on its next `copier update`.
+On its next `copier update` a project gets the template's skills at the template's commits,
+even one the project has updated itself,
+and loses a skill the template has dropped;
+a skill of the project's own stays at its commit.
 
 ## Run CI
 

@@ -8,6 +8,7 @@ _subdirectory: template
 _skip_if_exists:
   - docs/domain.md
   - docs/index.md
+  - skills-lock.json
 _tasks:
   - command: [sh, "{{ _copier_conf.src_path }}/copier/setup.sh"]
     when: "{{ _copier_operation == 'copy' }}"

@@ -18,7 +18,7 @@ driven through Claude Code.
 | Toolchain | Node, uv, the OpenSpec CLI, the skills CLI, git-flow-next, prek and Zensical, pinned by [mise](https://mise.jdx.dev) in `mise.toml` and `mise.lock` |
 | Branches | git-flow, classic model: `main` and `develop`; feature and bugfix branches squash onto `develop` |
 | Hooks | [prek](https://prek.j178.dev/): file hygiene, OpenSpec validation, a strict build of the docs site, a commit subject of 72 characters at most, Conventional Commits, a message of the subject alone |
-| Agent skills | `dependency-audit`, `dockerfile`, `git-flow-next`, `kanzo`, `mise`, `sembr`, `vcs-commit-msg` and `vcs-identity-check` from [petr-korobeinikov/skills](https://github.com/petr-korobeinikov/skills), pinned in `skills-lock.json`, kept in `.agents/skills/`, linked into `.claude/skills/` and not committed |
+| Agent skills | `dependency-audit`, `dockerfile`, `git-flow-next`, `kanzo`, `mise`, `sembr`, `vcs-commit-msg` and `vcs-identity-check` from [petr-korobeinikov/skills](https://github.com/petr-korobeinikov/skills), pinned in `.agents/template-skills-lock.json` and merged into `skills-lock.json`, kept in `.agents/skills/`, linked into `.claude/skills/` and not committed |
 | Docs | a [Zensical](https://zensical.org/) site built from `docs/`, served by `mise run docs:serve` |
 | CI | `.github/workflows/ci.yml`, which runs the hooks on a push to `develop` or `main` and on every pull request; only for a project hosted on GitHub |
 
@@ -83,7 +83,7 @@ Copier asks only new questions.
 It refuses an update without `--trust`,
 since after the merge it rewrites the OpenSpec skills with `copier/regenerate-openspec-skills.sh`,
 reinstalls the toolchain, git flow's config and the hooks with `copier/resync.sh`
-and brings the agent skills in line with `skills-lock.json` with `mise run skills:install`;
+and brings the agent skills in line with the template's with `mise run skills:install`;
 `copier/setup.sh` runs only on `copier copy`.
 The path is made absolute because Copier fails on a path with `..`.
 The `GIT_CONFIG_*` variables set git's `status.showUntrackedFiles` to `normal`
@@ -97,13 +97,14 @@ Copier leaves conflict markers in it and the update stops before rewriting the s
 Resolve the conflicts, commit, and run the same `copier update` again:
 it rewrites the skills this time.
 
-The template owns `CLAUDE.md`, its rules in `.claude/rules/` and `openspec/config.yaml`:
+The template owns `CLAUDE.md`, its rules in `.claude/rules/`, `openspec/config.yaml`
+and its skills in `.agents/template-skills-lock.json`:
 an update rewrites them, so a project keeps its own rules in `.claude/rules/project/`.
 A project that edited `CLAUDE.md` before the rules moved out of it
 gets one conflict there and moves its lines into that folder.
 
 The update that crosses `v2026.12.4` leaves of petr-korobeinikov/skills
-only the skills the template's `skills-lock.json` names;
+only the skills the template names;
 those from other sources stay.
 
 A project generated without a user interface gets one
