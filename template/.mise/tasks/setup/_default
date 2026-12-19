@@ -1,9 +1,11 @@
 #!/bin/sh
 # https://mise.jdx.dev/tasks/file-tasks.html
 
-#MISE description="Set up this clone, or bring it up to date: git-flow, the git hooks and the agent skills"
+#MISE description="Set up this clone, or bring it up to date: git-flow, the git hooks, Git LFS and the agent skills"
 set -eu
 
 git flow config sync
 prek install
+git lfs install --local
+git lfs pull
 mise run skills:install

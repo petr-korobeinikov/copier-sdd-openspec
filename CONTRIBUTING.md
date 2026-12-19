@@ -11,12 +11,13 @@ the projects it generates have both.
 | `template/` | everything that becomes the generated project |
 | `template/CLAUDE.md`, `template/.claude/rules/`, `template/openspec/config.yaml.jinja` | the process; `copier update` rewrites them in the project |
 | `template/.agents/template-skills-lock.json` | the agent skills every project gets, each at its commit and hash; `copier update` rewrites it, and `mise run skills:install` merges it into the project's `skills-lock.json` |
+| `template/.gitattributes` | what goes to Git LFS, written once; the project keeps it from then on |
 | `template/docs/domain.md` | the domain's stub, written once; the project keeps it from then on |
 | `copier/setup.sh` | sets the generated project up after `copier copy` |
 | `copier/set-skills-aside.mjs`, `copier/bring-skills-back.sh` | on the update that crosses `v2026.12.4`, remove the skills the template no longer names and keep the project's own in the lock |
 | `copier/move-project-rules.sh` | on the update that crosses `v2026.12.4`, moves the project's own rules into `.claude/rules/project/` |
 | `copier/regenerate-openspec-skills.sh` | writes every OpenSpec workflow skill, from `copier/setup.sh` and after `copier update` |
-| `copier/reinstall-tooling.sh` | after `copier update`, reinstalls the toolchain, syncs git flow's config and rewrites the hooks |
+| `copier/reinstall-tooling.sh` | after `copier update`, reinstalls the toolchain, syncs git flow's config, rewrites the hooks and installs Git LFS |
 | `.github/` | CI and the release workflow |
 | `.mise/tasks/` | `workflow:check` and `release` |
 

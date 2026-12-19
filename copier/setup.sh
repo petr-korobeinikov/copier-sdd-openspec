@@ -19,7 +19,7 @@ EOF
 }
 
 skip() {
-  echo "setup: $1 — git flow and hooks skipped." >&2
+  echo "setup: $1 — git flow, hooks and Git LFS skipped." >&2
   exit 0
 }
 
@@ -56,11 +56,16 @@ install_hooks() {
   mise exec -- prek install || warn "prek install failed"
 }
 
+install_git_lfs() {
+  mise exec -- git lfs install --local || warn "git lfs install failed"
+}
+
 require_mise
 install_toolchain
 install_agent_skills
 regenerate_openspec_skills
 init_git_flow
 install_hooks
+install_git_lfs
 
-echo "setup: OpenSpec (Claude-only, every workflow) + git-flow-next + prek initialized."
+echo "setup: OpenSpec (Claude-only, every workflow) + git-flow-next + prek + Git LFS initialized."

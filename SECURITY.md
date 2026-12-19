@@ -27,8 +27,9 @@ The template uses a task and migrations, features Copier calls unsafe,
 so `copier copy` and `copier update` need `--trust`.
 The migrations run once each, in the project, after each `copier update`:
 `copier/regenerate-openspec-skills.sh`,
-then `copier/reinstall-tooling.sh` with `mise install`, `git flow config sync` and `prek install`,
+then `copier/reinstall-tooling.sh` with `mise install`, `git flow config sync`, `prek install`,
 which rewrites the hooks for the prek the update pinned,
+and `git lfs install --local`,
 then `mise run skills:install`,
 which merges the template's skills into `skills-lock.json`
 and deletes the skills it has stopped naming.
@@ -42,6 +43,7 @@ The script runs, in order:
 | `copier/regenerate-openspec-skills.sh` | runs `openspec init --tools claude --scope project` against a throwaway global config, writing every OpenSpec workflow skill and their links into the project |
 | `git init`, `git flow init`, `git flow config sync` | creates the repository, `main` and `develop`, and the branch model from `.gitflow` |
 | `prek install` | writes the `pre-commit` and `commit-msg` hooks |
+| `git lfs install --local` | sets the Git LFS filters in `.git/config` and writes the `pre-push`, `post-checkout`, `post-commit` and `post-merge` hooks |
 
 If a step fails,
 the script stops and prints the commands that finish the setup by hand;

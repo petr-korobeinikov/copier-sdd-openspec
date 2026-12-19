@@ -8,6 +8,11 @@ git_flow_next_version:
   default: "2.1.0"
   when: false
 
+git_lfs_version:
+  type: str
+  default: "3.8.1"
+  when: false
+
 prek_version:
   type: str
   default: "0.5.12"

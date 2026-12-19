@@ -28,6 +28,16 @@ hooks = [
 [[repos]]
 repo = "local"
 
+# Without its filters git stores the whole file in place of a pointer and reports nothing.
+# fsck reads commits only, so the index goes to it as one; CI has no git identity to make it with.
+[[repos.hooks]]
+id = "lfs-pointers"
+name = "git lfs (every file a pointer)"
+description = "Run `mise run setup`, then `git add --renormalize .`"
+language = "system"
+entry = '''mise exec -- sh -c 'git lfs fsck --pointers "$(git -c user.name=index -c user.email=index commit-tree -m index "$(git write-tree)")"' '''
+pass_filenames = false
+
 # prek tells the extensionless tasks under .mise/tasks/ by their shebang.
 [[repos.hooks]]
 id = "shellcheck"

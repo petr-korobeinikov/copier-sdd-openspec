@@ -6,7 +6,7 @@ set -eu
 
 skip_nested() {
   [ -z "$(git rev-parse --show-prefix)" ] && return
-  echo "update: the project sits inside another repository — git flow and hooks left as they are." >&2
+  echo "update: the project sits inside another repository — git flow, hooks and Git LFS left as they are." >&2
   exit 0
 }
 
@@ -14,3 +14,4 @@ skip_nested
 mise install
 mise exec -- git flow config sync
 mise exec -- prek install
+mise exec -- git lfs install --local

@@ -6,6 +6,7 @@
 _min_copier_version: "9.19.1"
 _subdirectory: template
 _skip_if_exists:
+  - .gitattributes
   - docs/domain.md
   - docs/index.md
   - skills-lock.json
