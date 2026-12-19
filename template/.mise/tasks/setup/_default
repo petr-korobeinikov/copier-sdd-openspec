@@ -1,0 +1,9 @@
+#!/bin/sh
+# https://mise.jdx.dev/tasks/file-tasks.html
+
+#MISE description="Set up this clone, or bring it up to date: git-flow, the git hooks and the agent skills"
+set -eu
+
+git flow config sync
+prek install
+mise run skills:install

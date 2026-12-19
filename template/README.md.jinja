@@ -10,22 +10,21 @@ OpenSpec, git-flow-next, prek, skills and Zensical.
 
 ## Get Started
 
-A fresh clone needs this once;
-`copier copy` has done it for the generated project:
-
 ```shell
 mise trust
-mise install
-mise exec -- git flow config sync
-mise exec -- prek install
-mise run skills:install
+mise run setup
 ```
 
-| Command | Does |
-|---|---|
-| `git flow config sync` | copies the branch model from `.gitflow` into `.git/config`, which a clone does not carry |
-| `prek install` | installs the git hooks, see [Hooks](#hooks) |
-| `mise run skills:install` | installs the agent skills, see [Skills](#skills) |
+mise installs the pinned tools before it runs the task,
+and the task sets up what a clone does not carry:
+
+- the branch model, from `.gitflow`;
+- the git hooks, from `prek.toml`, see [Hooks](#hooks);
+- the agent skills, see [Skills](#skills).
+
+It is safe to run again,
+and a pull that changes any of these files calls for it.
+`copier copy` has done the same for the generated project.
 
 ## Skills
 
@@ -85,10 +84,9 @@ and run by
 `.github/workflows/ci.yml` runs them again on every push and pull request.{% else %}.{% endif %}
 
 ```shell
-mise exec -- prek install
 mise exec -- prek run --all-files
 ```
 
-Re-run `prek install` after a prek upgrade:
+Re-run `mise run setup` after a prek upgrade:
 the git hooks pin the path of the prek binary they were installed from,
 and that path carries the version.

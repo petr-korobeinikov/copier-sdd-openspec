@@ -8,12 +8,11 @@ warn() {
   echo "setup: $1 — automatic setup skipped." >&2
   cat >&2 <<'EOF'
 setup: finish it with:
+  mise trust
   mise install
-  mise run skills:install
   git init
   mise exec -- git flow init --force --preset=classic --defaults
-  mise exec -- git flow config sync
-  mise exec -- prek install
+  mise run setup
 setup: after the first commit, `copier update` writes the OpenSpec skills.
 EOF
   exit 0
