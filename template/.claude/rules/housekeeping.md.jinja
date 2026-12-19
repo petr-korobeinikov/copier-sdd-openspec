@@ -9,7 +9,7 @@ a setting's reason is a comment in its file;
 behavior is in `openspec/specs/`.
 It never retells a change.
 
-A housekeeping change reads `README.md` against the tree
+A housekeeping change reads `README.md` and `docs/` against the tree
 as a task of its own:
 a statement there outlives the change that made it true,
 and the next reader, often an agent, acts on it.
@@ -22,7 +22,7 @@ never in a pass of its own,
 whose diff costs more than the form gives.
 
 A housekeeping pass opens with an audit split by dimension -
-names, the statements comments and the README make,
+names, the statements comments, the README and `docs/` make,
 structure and build, {% if ui %}the look's elements, components and data, {% endif %}tests, the ADRs -
 in which each auditor only reads,
 citing every finding by file and line with its count and the rule it breaks.
