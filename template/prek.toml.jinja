@@ -24,9 +24,18 @@ hooks = [
   { id = "check-xml" },
 ]
 
-# The hooks run outside any shell mise has activated, so mise puts the pinned openspec on PATH.
+# The hooks run outside any shell mise has activated, so mise puts the pinned tools on PATH.
 [[repos]]
 repo = "local"
+
+# prek tells the extensionless tasks under .mise/tasks/ by their shebang.
+[[repos.hooks]]
+id = "shellcheck"
+name = "shellcheck"
+description = "Fix what shellcheck names"
+language = "system"
+entry = "mise exec -- shellcheck"
+types = ["shell"]
 
 [[repos.hooks]]
 id = "openspec"
