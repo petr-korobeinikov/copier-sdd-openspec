@@ -3,6 +3,11 @@ node_version:
   default: "26.13.1"
   when: false
 
+adrs_version:
+  type: str
+  default: "0.13.1"
+  when: false
+
 git_flow_next_version:
   type: str
   default: "2.1.0"

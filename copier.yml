@@ -7,6 +7,7 @@ _min_copier_version: "9.19.1"
 _subdirectory: template
 _skip_if_exists:
   - .gitattributes
+  - .mcp.json
   - docs/domain.md
   - docs/index.md
   - skills-lock.json
@@ -27,6 +28,8 @@ _migrations:
   - command: [sh, "{{ _copier_conf.src_path }}/copier/regenerate-openspec-skills.sh"]
   - command: [sh, "{{ _copier_conf.src_path }}/copier/reinstall-tooling.sh"]
   - command: [mise, run, "skills:install"]
+  # Leaves the ADRs a project has; one with none gets the first.
+  - command: [mise, exec, --, adrs, init]
 
 title:
   type: str

@@ -65,6 +65,15 @@ entry = "mise exec -- openspec validate --archived --no-interactive"
 files = '^openspec/changes/archive/'
 pass_filenames = false
 
+[[repos.hooks]]
+id = "adrs-doctor"
+name = "adrs doctor"
+description = "Fix the naming, numbering, link or status adrs doctor names"
+language = "system"
+entry = "mise exec -- adrs doctor"
+files = '^(docs/adr/|adrs\.toml$)'
+pass_filenames = false
+
 # The strict build fails on any warning, a link to a missing page among them.
 # It builds the whole site, so it takes no filenames.
 [[repos.hooks]]

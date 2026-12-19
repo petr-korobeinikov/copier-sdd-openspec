@@ -10,6 +10,7 @@ warn() {
 setup: finish it with:
   mise trust
   mise install
+  mise exec -- adrs init
   git init
   mise exec -- git flow init --force --preset=classic --defaults
   mise run setup
@@ -41,6 +42,10 @@ regenerate_openspec_skills() {
   sh "$(dirname "$0")/regenerate-openspec-skills.sh" || warn "OpenSpec skills regeneration failed"
 }
 
+init_adrs() {
+  mise exec -- adrs init || warn "adrs init failed"
+}
+
 # `init --force` leaves the committed .gitflow untouched; `config sync` copies it into .git/config.
 init_git_flow() {
   if git rev-parse --is-inside-work-tree >/dev/null 2>&1; then
@@ -64,6 +69,7 @@ require_mise
 install_toolchain
 install_agent_skills
 regenerate_openspec_skills
+init_adrs
 init_git_flow
 install_hooks
 install_git_lfs

@@ -77,7 +77,7 @@ rules:
 {%- endif %}
     - "State how each {% if ui %}component{% else %}part{% endif %} is tested and name the seam that makes it possible; a design with no test seam is not done."
     - "Each new type's role is read where `.claude/rules/engineering.md` says, cited by link in the design, and its name checked against those rules before it enters the design - a name the operator decided included."
-    - "Record a decision only where there was a real alternative, and mark one that will outlive the change - the tasks carry it into `docs/`."
+    - "Record a decision only where there was a real alternative, and mark one that will outlive the change - the tasks carry it into an ADR in `docs/adr/`."
     - "A design runs to 800 words at most."
   tasks:
     - "No task checks an assumption the plan rests on, and none ends in \"else replan\": what docs, sources or a probe can settle is settled before the plan is reviewed."

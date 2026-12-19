@@ -3,7 +3,8 @@
 `docs/` keeps what outlives one change:
 the terms and actors of the business, in `docs/domain.md`,
 the conventions,
-and the decisions that cut across changes, each with its reason.
+and the decisions that cut across changes,
+each an ADR in `docs/adr/`, written with `adrs`.
 A spec holds behavior, and nothing else does:
 a page links to it rather than retelling it,
 and a page that says what the system must, never or at most does is wrong;

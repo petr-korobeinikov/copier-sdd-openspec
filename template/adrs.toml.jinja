@@ -1,0 +1,12 @@
+# https://github.com/joshrotenberg/adrs/blob/v{{ adrs_version }}/book/src/configuration.md
+
+adr_dir = "docs/adr"
+# Front matter carries the status, the tags and the links as data.
+mode = "nextgen"
+
+[templates]
+format = "nygard"
+
+[doctor]
+# A warning fails the pre-commit hook as an error does.
+warnings_as_errors = true

@@ -6,7 +6,7 @@ Spec-driven development on [OpenSpec](https://github.com/Fission-AI/OpenSpec),
 run from Claude Code through the `openspec` and `openspec-*` skills;
 no other AI tool is set up.
 [mise](https://mise.jdx.dev) pins the toolchain in `mise.toml`:
-OpenSpec, git-flow-next, Git LFS, prek, ShellCheck, skills and Zensical.
+OpenSpec, git-flow-next, Git LFS, prek, ShellCheck, skills, adrs and Zensical.
 
 ## Get Started
 
@@ -76,6 +76,12 @@ Serve it on this machine:
 
 ```shell
 mise run docs:serve
+```
+
+A decision that outlives one change is an ADR in `docs/adr/`:
+
+```shell
+mise exec -- adrs new "<the decision>"
 ```
 
 `mise tasks ls` lists the other tasks.

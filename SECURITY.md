@@ -32,7 +32,8 @@ which rewrites the hooks for the prek the update pinned,
 and `git lfs install --local`,
 then `mise run skills:install`,
 which merges the template's skills into `skills-lock.json`
-and deletes the skills it has stopped naming.
+and deletes the skills it has stopped naming,
+then `adrs init`, which writes the first ADR where the project has none.
 The task runs `copier/setup.sh` once, in the new project, on `copier copy` only.
 The script runs, in order:
 
@@ -41,6 +42,7 @@ The script runs, in order:
 | `mise trust`, `mise install` | installs the tools pinned in the project's `mise.lock` |
 | `mise run skills:install` | writes `skills-lock.json` from the template's `.agents/template-skills-lock.json` and installs the skills of `petr-korobeinikov/skills` it pins by commit and content hash; the `skills` CLI is pinned in `mise.toml` |
 | `copier/regenerate-openspec-skills.sh` | runs `openspec init --tools claude --scope project` against a throwaway global config, writing every OpenSpec workflow skill and their links into the project |
+| `adrs init` | writes the first ADR into `docs/adr/` |
 | `git init`, `git flow init`, `git flow config sync` | creates the repository, `main` and `develop`, and the branch model from `.gitflow` |
 | `prek install` | writes the `pre-commit` and `commit-msg` hooks |
 | `git lfs install --local` | sets the Git LFS filters in `.git/config` and writes the `pre-push`, `post-checkout`, `post-commit` and `post-merge` hooks |

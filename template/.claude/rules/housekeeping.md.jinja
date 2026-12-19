@@ -23,11 +23,21 @@ whose diff costs more than the form gives.
 
 A housekeeping pass opens with an audit split by dimension -
 names, the statements comments and the README make,
-structure and build, {% if ui %}the look's elements, components and data, {% endif %}tests -
+structure and build, {% if ui %}the look's elements, components and data, {% endif %}tests, the ADRs -
 in which each auditor only reads,
 citing every finding by file and line with its count and the rule it breaks.
 The reports stay beside the repository, outside version control,
 for every plan after them to draw on.
+
+Each accepted ADR is read against the tree,
+and every statement the code no longer bears out is a finding.
+What happened to the decision settles it:
+
+- it stands and only its detail moved - the ADR is edited in place;
+- it was reversed or replaced - a new ADR supersedes it, and the old text stays;
+- the code strayed from it - the code is the finding, not the ADR.
+
+ADR 1, which `adrs init` writes, is never edited.
 
 Every finding the audit leaves open is planned as a change of its own,
 save one the rules above weigh as poor payback:

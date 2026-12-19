@@ -12,6 +12,7 @@ the projects it generates have both.
 | `template/CLAUDE.md`, `template/.claude/rules/`, `template/openspec/config.yaml.jinja` | the process; `copier update` rewrites them in the project |
 | `template/.agents/template-skills-lock.json` | the agent skills every project gets, each at its commit and hash; `copier update` rewrites it, and `mise run skills:install` merges it into the project's `skills-lock.json` |
 | `template/.gitattributes` | what goes to Git LFS, written once; the project keeps it from then on |
+| `template/.mcp.json` | the MCP servers, written once; the project keeps it from then on |
 | `template/docs/domain.md` | the domain's stub, written once; the project keeps it from then on |
 | `copier/setup.sh` | sets the generated project up after `copier copy` |
 | `copier/set-skills-aside.mjs`, `copier/bring-skills-back.sh` | on the update that crosses `v2026.12.4`, remove the skills the template no longer names and keep the project's own in the lock |
