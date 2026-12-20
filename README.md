@@ -19,7 +19,7 @@ driven through Claude Code.
 | Branches | git-flow, classic model: `main` and `develop`; feature and bugfix branches squash onto `develop` |
 | Binaries | images, audio, MP4 video and TTF fonts in [Git LFS](https://git-lfs.com/), by `.gitattributes`, which the project owns after `copier copy` |
 | Hooks | [prek](https://prek.j178.dev/): file hygiene, Git LFS pointers, ShellCheck, OpenSpec validation, ADR checks, a strict build of the docs site, a commit subject of 72 characters at most, Conventional Commits, a message of the subject alone |
-| Agent skills | `dependency-audit`, `dockerfile`, `git-flow-next`, `kanzo`, `mise`, `sembr`, `vcs-commit-msg` and `vcs-identity-check` from [petr-korobeinikov/skills](https://github.com/petr-korobeinikov/skills), pinned in `.agents/template-skills-lock.json` and merged into `skills-lock.json`, kept in `.agents/skills/`, linked into `.claude/skills/` and not committed |
+| Agent skills | `dependency-audit`, `dockerfile`, `git-flow-next`, `kanzo`, `mise-strict`, `sembr`, `vcs-commit-msg` and `vcs-identity-check` from [petr-korobeinikov/skills](https://github.com/petr-korobeinikov/skills), pinned in `.agents/template-skills-lock.json` and merged into `skills-lock.json`, kept in `.agents/skills/`, linked into `.claude/skills/` and not committed |
 | Docs | a [Zensical](https://zensical.org/) site built from `docs/`, served by `mise run docs:serve` |
 | Decisions | ADRs in `docs/adr/`, written with [adrs](https://github.com/joshrotenberg/adrs), whose MCP server is in `.mcp.json` |
 | CI | `.github/workflows/ci.yml`, which runs the hooks on a push to `develop` or `main` and on every pull request; only for a project hosted on GitHub |
