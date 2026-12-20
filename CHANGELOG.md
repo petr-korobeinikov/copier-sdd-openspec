@@ -1,5 +1,13 @@
 # Changelog
 
+## 2026.12.6 — 2026-12-20
+
+### 🚀 Features
+
+- Follow the mise skill to its new name (`eb5fdd7`)
+- Cross-check every plan with a fresh agent (`b8544cd`)
+- Limit the size of a change (`97b52f5`)
+
 ## 2026.12.5 — 2026-12-19
 
 ### 🚀 Features
